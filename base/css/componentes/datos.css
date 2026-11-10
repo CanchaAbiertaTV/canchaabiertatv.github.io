@@ -1,0 +1,324 @@
+/* Presentación de datos: lista de filas, pares clave-valor, cronología, barras de ranking,
+   miniatura de vídeo, progreso y etiqueta con color de usuario. */
+
+/* ── Lista de filas ───────────────────────────────────────────────────
+   <ul class="list"><li class="list__row"> lead · body (title + meta) · trail </li></ul>
+   Fila clicable: el <a>/<button> lleva .list__action y ocupa toda la fila. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12px);
+  min-height: var(--h-row);
+  padding: var(--sp-10px) var(--sp-16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.list__row:last-child {
+  border-bottom: 0;
+}
+
+.list--compact .list__row {
+  padding-block: var(--sp-6px);
+}
+
+.list__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-2px);
+  min-width: 0;
+}
+
+.list__title {
+  overflow: hidden;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list__meta {
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+}
+
+.list__trail {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-8px);
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.list__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4px);
+  margin-top: var(--sp-4px);
+}
+
+.list__action {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* La acción también puede ser un <button> (abrir, seleccionar): sin aspecto de botón. */
+button.list__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Filas que se pulsan enteras por JS, sin .list__action dentro (registro, clips). */
+.list--hover .list__row {
+  cursor: pointer;
+}
+
+.list--hover .list__row:hover {
+  background: var(--surface-hover);
+}
+
+.list__action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.list__row:has(.list__action):hover {
+  background: var(--surface-hover);
+}
+
+.list__row:has(.list__action:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.list__action:focus-visible {
+  outline: none;
+}
+
+.list__row[aria-selected="true"],
+.list__row.is-active {
+  background: var(--accent-soft);
+  box-shadow: inset var(--sp-2px) 0 0 var(--accent-solid);
+}
+
+/* Los controles de la fila quedan por encima del enlace que la cubre. */
+.list__row :is(button:not(.list__action), input, a:not(.list__action), label) {
+  position: relative;
+  z-index: var(--z-raise);
+}
+
+/* ── Pares clave-valor ────────────────────────────────────────────── */
+.dl {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: var(--sp-8px) var(--sp-16px);
+  font-size: var(--t-sm);
+}
+
+.dl dt {
+  color: var(--text-muted);
+}
+
+.dl dd {
+  margin: 0;
+  font-weight: var(--fw-medium);
+}
+
+/* ── Cronología ───────────────────────────────────────────────────── */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sp-24px) minmax(0, 1fr);
+  gap: var(--sp-12px);
+  padding-bottom: var(--sp-20px);
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: var(--sp-24px);
+  bottom: 0;
+  left: calc(var(--sp-12px) - 1px);
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline__item:last-child::before {
+  display: none;
+}
+
+.timeline__dot {
+  display: grid;
+  place-items: center;
+  width: var(--sp-24px);
+  height: var(--sp-24px);
+  border: 2px solid var(--surface-raised);
+  border-radius: var(--r-pill);
+  background: var(--_solid, var(--neutral-solid));
+  color: var(--_on-solid, var(--neutral-on-solid));
+}
+
+.timeline__dot > .icon {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
+.timeline__when {
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__what {
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Barras de ranking (líderes, distribución) ────────────────────── */
+.barlist {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: var(--sp-8px) var(--sp-12px);
+  font-size: var(--t-sm);
+}
+
+.barlist__bar {
+  height: var(--sp-8px);
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-subtle);
+}
+
+.barlist__bar > span {
+  display: block;
+  width: var(--value, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--_solid, var(--accent-solid));
+}
+
+.barlist__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-semibold);
+  text-align: right;
+}
+
+/* ── Miniatura de vídeo con duración ──────────────────────────────── */
+.thumb {
+  position: relative;
+  display: block;
+  width: var(--w-thumb);
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+}
+
+/* A todo el ancho de su caja; la proporción la pone quien la usa (p. ej. la del lienzo que enseña). */
+.thumb--fluid {
+  width: 100%;
+  aspect-ratio: var(--thumb-ratio, 16 / 9);
+}
+
+.thumb img,
+.thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb__time {
+  position: absolute;
+  right: var(--sp-4px);
+  bottom: var(--sp-4px);
+  padding: var(--sp-2px) var(--sp-6px);
+  border-radius: var(--r-xs);
+  background: var(--surface-invert);
+  color: var(--text-invert);
+  font-size: var(--t-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Progreso: determinado (--value) o indeterminado (sin --value) ── */
+.progress {
+  position: relative;
+  height: var(--sp-4px);
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-subtle);
+}
+
+.progress > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--value, 30%);
+  border-radius: inherit;
+  background: var(--accent-solid);
+  transition: width var(--dur-slow) var(--ease);
+}
+
+.progress--indeterminate > span {
+  animation: progreso-va var(--dur-shimmer) var(--ease) infinite;
+}
+
+@keyframes progreso-va {
+  from {
+    translate: -100% 0;
+  }
+
+  to {
+    translate: 400% 0;
+  }
+}
+
+/* ── Etiqueta con color de USUARIO (categorías de una botonera, equipos...) ──
+   colorUsuario(el, "#e5484d") pone --user y --user-on (texto legible calculado). */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  min-height: var(--sp-20px);
+  padding: 0 var(--sp-8px);
+  border: 1px solid var(--user, var(--border-control));
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--user, transparent) 14%, transparent);
+  color: var(--text);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.tag--solid {
+  border-color: transparent;
+  background: var(--user, var(--neutral-solid));
+  color: var(--user-on, var(--neutral-on-solid));
+}
+
+.tag__dot {
+  width: var(--sp-8px);
+  height: var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--user, var(--neutral-solid));
+}

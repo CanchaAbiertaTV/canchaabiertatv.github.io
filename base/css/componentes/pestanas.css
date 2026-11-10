@@ -1,0 +1,64 @@
+/* Pestañas: role="tablist" > button[role="tab"][aria-selected]. Se desplazan en horizontal
+   si no caben (nunca saltan de línea). js/base-diseno.js gestiona flechas y paneles. */
+
+.tabs {
+  display: flex;
+  gap: var(--sp-4px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs [role="tab"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  min-height: var(--control-h);
+  padding: 0 var(--sp-12px);
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+/* Pantalla táctil: objetivo de 44 px (--control-h-lg); con ratón no cambia nada. */
+@media (pointer: coarse) {
+  .tabs [role="tab"] {
+    min-height: var(--control-h-lg);
+  }
+}
+
+.tabs [role="tab"]:hover {
+  color: var(--text);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+}
+
+.tabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--sp-8px) -1px;
+  height: var(--sp-2px);
+  border-radius: var(--r-pill);
+  background: var(--accent-solid);
+}
+
+.tabs [role="tab"]:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+[role="tabpanel"] {
+  padding-top: var(--sp-16px);
+}
+
+[role="tabpanel"][hidden] {
+  display: none;
+}

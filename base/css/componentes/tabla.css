@@ -1,0 +1,251 @@
+/* Tabla de datos: .table-wrap da el desplazamiento horizontal; cabecera pegajosa; cifras
+   alineadas a la derecha con números tabulares (.num). Va dentro de .card--flush. */
+
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--sp-10px) var(--sp-16px);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-raise);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Cabecera ordenable: <th aria-sort="ascending|descending|none"><button>Nombre <svg class="icon"></button>. */
+.table th[aria-sort] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.table th[aria-sort] > button:hover,
+.table th[aria-sort="ascending"] > button,
+.table th[aria-sort="descending"] > button {
+  color: var(--text);
+}
+
+.table th[aria-sort="none"] > button .icon {
+  opacity: 0.45;
+}
+
+/* Columna que se ajusta a lo que lleva (foto, dorsal, interruptor). */
+.table .cell-fit {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* Columna de acciones: ajustada y pegada a la derecha al desplazar en horizontal. */
+.table .cell-actions {
+  position: sticky;
+  right: 0;
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+  background: var(--surface-raised);
+}
+
+.table thead .cell-actions {
+  background: var(--surface-subtle);
+}
+
+.table--compact th,
+.table--compact td {
+  padding: var(--sp-6px) var(--sp-12px);
+}
+
+/* Celda con avatar + nombre + dato secundario. */
+/* El nombre no se parte: en estrecho la tabla hace scroll horizontal (.table-wrap). */
+.cell-person {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10px);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.cell-person__sub {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+}
+
+/* Tabla apilable (móvil primero): por debajo de 30rem de contenedor cada fila es una tarjeta y cada celda
+   «etiqueta · valor» (la etiqueta sale de data-etiqueta); desde 30rem vuelve a ser la tabla de siempre.
+   <div class="table-wrap"><table class="table table--apilable">: la primera celda con .cell-main hace de
+   título de la tarjeta (sin etiqueta); la columna de acciones, .cell-actions, queda al final. */
+.table-wrap:has(> .table--apilable) {
+  container: tabla / inline-size;
+  overflow-x: visible;
+}
+
+.table--apilable,
+.table--apilable tbody,
+.table--apilable tbody tr,
+.table--apilable td {
+  display: block;
+}
+
+.table--apilable thead {
+  display: none;
+}
+
+.table--apilable tbody {
+  display: grid;
+  gap: var(--sp-8px);
+}
+
+.table--apilable tbody tr {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+}
+
+.table--apilable td {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-12px);
+  padding: var(--sp-8px) var(--sp-12px);
+  text-align: right;
+}
+
+.table--apilable tbody tr:last-child td {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table--apilable td:last-child,
+.table--apilable tbody tr:last-child td:last-child {
+  border-bottom: 0;
+}
+
+.table--apilable td[data-etiqueta]::before {
+  content: attr(data-etiqueta);
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.table--apilable .cell-main {
+  display: block;
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+  text-align: left;
+}
+
+.table--apilable .cell-actions {
+  position: static;
+  width: auto;
+  justify-content: flex-end;
+  background: none;
+}
+
+@container (width >= 30rem) {
+  .table--apilable {
+    display: table;
+  }
+
+  /* En ancho, la celda principal es una celda más (con su filete y el tamaño de la tabla). */
+  .table--apilable .cell-main {
+    display: table-cell;
+    font-size: inherit;
+  }
+
+  .table--apilable thead {
+    display: table-header-group;
+  }
+
+  .table--apilable tbody {
+    display: table-row-group;
+  }
+
+  .table--apilable tbody tr {
+    display: table-row;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .table--apilable td {
+    display: table-cell;
+    padding: var(--sp-10px) var(--sp-16px);
+    text-align: left;
+  }
+
+  .table--apilable tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .table--apilable td:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .table--apilable td[data-etiqueta]::before {
+    content: none;
+  }
+
+  .table--apilable .num,
+  .table--apilable .cell-actions {
+    text-align: right;
+  }
+
+  .table--apilable .cell-actions {
+    position: sticky;
+    background: var(--surface-raised);
+  }
+
+  .table-wrap:has(> .table--apilable) {
+    overflow-x: auto;
+  }
+}

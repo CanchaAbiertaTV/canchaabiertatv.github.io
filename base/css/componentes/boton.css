@@ -1,0 +1,176 @@
+/* Botón. Variantes: primary (por defecto: secondary), ghost, soft, danger.
+   Tallas: --sm, --lg. Solo icono: --icon (lleva aria-label). Cargando: aria-busy="true". */
+
+.btn {
+  --_bg: transparent;
+  --_bg-hover: var(--surface-hover);
+  --_bg-active: var(--surface-pressed);
+  --_fg: var(--text);
+  --_border: var(--border-control);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8px);
+  min-height: var(--control-h);
+  padding: 0 var(--sp-16px);
+  border: 1px solid var(--_border);
+  border-radius: var(--r-md);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--control-font);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--control-tracking);
+  text-transform: var(--control-case);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.btn:hover {
+  background: var(--_bg-hover);
+}
+
+.btn:active {
+  background: var(--_bg-active);
+}
+
+.btn--primary {
+  --_bg: var(--accent-solid);
+  --_bg-hover: var(--accent-solid-hover);
+  --_bg-active: var(--accent-solid-active);
+  --_fg: var(--accent-on-solid);
+  --_border: transparent;
+}
+
+.btn--danger {
+  --_bg: var(--danger-solid);
+  --_bg-hover: var(--danger-solid-hover);
+  --_bg-active: var(--danger-solid-active);
+  --_fg: var(--danger-on-solid);
+  --_border: transparent;
+}
+
+.btn--soft {
+  --_bg: var(--accent-soft);
+  --_bg-hover: var(--accent-soft-hover);
+  --_bg-active: var(--accent-5);
+  --_fg: var(--accent-soft-fg);
+  --_border: transparent;
+}
+
+.btn--ghost {
+  --_border: transparent;
+}
+
+/* Destructivo discreto (borrar en filas de tabla, quitar de una lista): como el secundario en
+   reposo, rojo al pasar por encima. Con --ghost (botón de solo icono) va sin borde. El rojo
+   sólido (.btn--danger) queda para confirmar en un diálogo. */
+.btn--danger-quiet {
+  --_bg-hover: var(--danger-soft);
+  --_bg-active: var(--danger-4);
+  --_fg: var(--text-muted);
+}
+
+.btn--danger-quiet:hover:not(:disabled) {
+  border-color: var(--danger-border);
+  color: var(--danger-fg);
+}
+
+.btn--ghost.btn--danger-quiet:hover:not(:disabled) {
+  border-color: transparent;
+}
+
+/* Botón con aspecto de enlace, dentro de un texto («Corregir», «Ver más»): sin caja ni altura mínima. */
+.btn--link {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-active: transparent;
+  --_fg: var(--text-link);
+  --_border: transparent;
+
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.btn--link:hover:not(:disabled) {
+  text-decoration-thickness: 2px;
+}
+
+.btn--sm {
+  min-height: var(--control-h-sm);
+  padding: 0 var(--sp-12px);
+  gap: var(--sp-6px);
+  font-size: var(--t-xs);
+}
+
+.btn--lg {
+  min-height: var(--control-h-lg);
+  padding: 0 var(--sp-20px);
+  font-size: var(--t-body);
+}
+
+.btn--icon {
+  width: var(--control-h);
+  padding: 0;
+}
+
+.btn--icon.btn--sm {
+  width: var(--control-h-sm);
+}
+
+.btn--icon.btn--lg {
+  width: var(--control-h-lg);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  --_bg: var(--surface-disabled);
+  --_bg-hover: var(--surface-disabled);
+  --_bg-active: var(--surface-disabled);
+  --_fg: var(--text-disabled);
+  --_border: transparent;
+  cursor: not-allowed;
+}
+
+/* Cargando: el texto se queda (el ancho no salta) y un spinner lo tapa. */
+.btn[aria-busy="true"] {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  border: 2px solid var(--_fg);
+  border-right-color: transparent;
+  border-radius: var(--r-pill);
+  animation: btn-giro var(--dur-spin) linear infinite;
+}
+
+@keyframes btn-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}

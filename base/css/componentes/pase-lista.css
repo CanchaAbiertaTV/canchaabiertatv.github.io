@@ -1,0 +1,204 @@
+/* Pasar lista: la lista de jugadores de una sesión o un partido, con su interruptor «Fue / No fue».
+   Por defecto todos «fue»; el motivo aparece solo al marcar «no fue», sin JavaScript (:has).
+   Va dentro de una tarjeta `.card--flush`, que aquí pasa a ser el contenedor de las dos columnas en ancho. Móvil primero. */
+
+.card--flush:has(.lista-asistencia) {
+  container-type: inline-size;
+}
+
+.lista-asistencia {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-asistencia__resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8px);
+  padding: var(--sp-12px) var(--sp-16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.asistencia-fila {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "dorsal nombre selector"
+    "motivo motivo motivo";
+  align-items: center;
+  gap: 0 var(--sp-12px);
+  padding: var(--sp-8px) var(--sp-12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.asistencia-fila:last-child {
+  border-bottom: 0;
+}
+
+.asistencia-fila > .dorsal {
+  grid-area: dorsal;
+}
+
+.asistencia-fila__nombre {
+  grid-area: nombre;
+  display: grid;
+  gap: var(--sp-2px);
+  min-width: 0;
+  font-size: var(--t-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.asistencia-fila__nombre small {
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-regular);
+}
+
+.asistencia-fila__nombre .badge {
+  justify-self: start;
+  max-width: 100%;
+  padding-block: var(--sp-2px);
+  line-height: var(--lh-snug);
+  white-space: normal;
+}
+
+/* Lista en solo lectura: la marca de la asistencia ocupa el sitio del interruptor. */
+.asistencia-fila__estado {
+  grid-area: selector;
+}
+
+.asistencia-fila__motivo {
+  grid-area: motivo;
+  display: none;
+  padding-top: var(--sp-8px);
+}
+
+.asistencia-fila__motivo .input {
+  width: 100%;
+}
+
+.asistencia-fila:has(.interruptor-asistencia__opcion--no-fue input:checked) {
+  background: var(--danger-soft);
+}
+
+.asistencia-fila:has(.interruptor-asistencia__opcion--no-fue input:checked) .dorsal {
+  border-color: var(--danger-fg);
+  color: var(--danger-fg);
+}
+
+.asistencia-fila:has(.interruptor-asistencia__opcion--no-fue input:checked) .asistencia-fila__motivo {
+  display: block;
+}
+
+/* Interruptor de dos opciones: radios nativos invisibles encima de cada mitad. */
+.interruptor-asistencia {
+  --interruptor-asistencia-opcion: var(--sp-56px);
+
+  grid-area: selector;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--interruptor-asistencia-opcion), auto));
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--border-control);
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.interruptor-asistencia__opcion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--sp-2px);
+  min-height: var(--sp-56px);
+  padding: var(--sp-4px) var(--sp-12px);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.interruptor-asistencia__opcion + .interruptor-asistencia__opcion {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.interruptor-asistencia__opcion input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.interruptor-asistencia__opcion .icon {
+  width: var(--sp-24px);
+  height: var(--sp-24px);
+  stroke-width: 2.5;
+}
+
+.interruptor-asistencia__opcion:hover {
+  background: var(--surface-subtle);
+}
+
+.interruptor-asistencia__opcion--fue:has(input:checked) {
+  background: var(--success-solid);
+  color: var(--success-on-solid);
+}
+
+.interruptor-asistencia__opcion--no-fue:has(input:checked) {
+  background: var(--danger-solid);
+  color: var(--danger-on-solid);
+}
+
+.interruptor-asistencia__opcion:has(input:focus-visible) {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -4px;
+}
+
+.interruptor-asistencia__opcion:active {
+  transform: scale(0.97);
+}
+
+@container (min-width: 36rem) {
+  .asistencia-fila {
+    grid-template-areas:
+      "dorsal nombre selector"
+      ". motivo motivo";
+    padding-inline: var(--sp-16px);
+  }
+
+  .interruptor-asistencia {
+    grid-template-columns: repeat(2, minmax(calc(var(--sp-56px) + var(--sp-40px)), auto));
+  }
+
+  .interruptor-asistencia__opcion {
+    display: flex;
+    gap: var(--sp-6px);
+    font-size: var(--t-sm);
+  }
+}
+
+/* En ancho, dos columnas (de arriba abajo) para no dejar media fila en blanco. */
+@container (min-width: 60rem) {
+  .lista-asistencia {
+    columns: 2;
+    column-gap: 0;
+    column-rule: 1px solid var(--border-subtle);
+  }
+
+  .asistencia-fila {
+    break-inside: avoid;
+  }
+}

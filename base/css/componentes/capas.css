@@ -1,0 +1,237 @@
+/* Capas: modal (<dialog>), toast y tooltip. */
+
+/* Modal: <dialog class="modal"> con showModal(). Cabecera, cuerpo con scroll y pie. */
+.modal {
+  width: min(var(--w-modal), 100% - 2 * var(--sp-16px));
+  max-height: min(85vh, 100% - 2 * var(--sp-16px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface-overlay);
+  color: var(--text);
+  box-shadow: var(--shadow-xl);
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden; /* nada lo ensancha (en Firefox, lo que inyectan las extensiones en un textarea) */
+  animation: capa-entra var(--dur-slow) var(--ease);
+}
+
+.modal--lg {
+  width: min(var(--w-modal-lg), 100% - 2 * var(--sp-16px));
+}
+
+.modal::backdrop {
+  background: var(--surface-scrim);
+}
+
+.modal__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--sp-16px);
+  padding: var(--sp-20px) var(--sp-20px) var(--sp-12px);
+}
+
+.modal__title {
+  font-size: var(--t-h3);
+}
+
+.modal__body {
+  padding: 0 var(--sp-20px) var(--sp-20px);
+  overflow-y: auto;
+}
+
+.modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-8px);
+  padding: var(--sp-12px) var(--sp-20px);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+}
+
+/* En móvil el modal sale desde abajo, a todo el ancho. */
+/* max-ok: el modal pasa a hoja inferior solo en pantalla estrecha; la regla base (centrado) es la del escritorio y volver a ella exige deshacer varias propiedades */
+@media (max-width: 40rem) {
+  .modal,
+  .modal--lg {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+  }
+}
+
+@keyframes capa-entra {
+  from {
+    opacity: 0;
+    translate: 0 var(--sp-8px);
+  }
+}
+
+/* Toast: región fija arriba (aria-live="polite") que apila avisos breves. Cada aviso es una tarjeta
+   con el filo y el icono del color de su tipo, el mensaje y un botón de cerrar. Entra deslizándose
+   desde la derecha (en móvil, desde arriba) y, pasados --toast-duracion (3 s; los errores, 6 s), sale
+   por donde entró. Con el ratón o el foco encima se queda quieto (WCAG 2.2.1). La salida es CSS:
+   vale también para los avisos que pinta el servidor, sin JS.
+   Marcado: .toast[role=status] > svg.icon.toast__icono + span.toast__msg + button.toast__cerrar */
+:root {
+  --toast-duracion: 3s;
+}
+
+.toast-region {
+  position: fixed;
+  inset: calc(var(--h-appbar) + var(--sp-8px)) var(--sp-8px) auto; /* debajo de la barra de la app, sin taparla */
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-8px);
+  pointer-events: none;
+}
+
+.toast {
+  --_desde: 0 calc(-1 * (100% + var(--h-appbar))); /* móvil: baja desde arriba */
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12px);
+  padding: var(--sp-4px) var(--sp-4px) var(--sp-4px) var(--sp-16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--surface-overlay);
+  color: var(--text);
+  font-size: var(--t-sm);
+  box-shadow: inset var(--sp-4px) 0 0 var(--_filo, var(--border-control)), var(--shadow-lg);
+  pointer-events: auto;
+  /* La entrada espera un momento: el aviso que pinta el servidor llega con la página y, sin esa
+     espera, se desliza mientras la página aún se está pintando y no se ve. */
+  animation:
+    toast-entra var(--dur-slow) var(--ease) var(--dur-slow) both,
+    toast-sale var(--dur-slow) var(--ease) calc(var(--toast-duracion) + var(--dur-slow)) forwards;
+}
+
+.toast:hover,
+.toast:focus-within {
+  animation-play-state: paused; /* también detiene la cuenta atrás de la salida */
+}
+
+.toast.es-cerrando {
+  animation: toast-sale var(--dur-slow) var(--ease) forwards;
+}
+
+@keyframes toast-entra {
+  from {
+    opacity: 0;
+    translate: var(--_desde);
+  }
+}
+
+@keyframes toast-sale {
+  to {
+    opacity: 0;
+    translate: var(--_desde);
+    visibility: hidden;
+  }
+}
+
+/* Tipo del aviso: filo e icono de su color (el texto ya dice qué pasa; el color no es la única señal). */
+.toast--info {
+  --_filo: var(--info-solid);
+  --_icono: var(--info-fg);
+}
+
+.toast--success {
+  --_filo: var(--success-solid);
+  --_icono: var(--success-fg);
+}
+
+.toast--warning {
+  --_filo: var(--warning-solid);
+  --_icono: var(--warning-fg);
+}
+
+.toast--danger {
+  --_filo: var(--danger-solid);
+  --_icono: var(--danger-fg);
+  --toast-duracion: 6s; /* un error se lee con más calma */
+}
+
+.toast__icono {
+  flex: none;
+  color: var(--_icono, var(--text-muted));
+}
+
+.toast__msg {
+  flex: 1;
+  padding-block: var(--sp-8px);
+}
+
+.toast__cerrar {
+  flex: none;
+  color: var(--text-muted);
+}
+
+@media (min-width: 40rem) {
+  .toast-region {
+    left: auto;
+    right: var(--sp-16px);
+    width: min(var(--w-toast), calc(100% - var(--sp-32px)));
+  }
+
+  .toast {
+    --_desde: calc(100% + var(--sp-16px)) 0; /* escritorio: entra desde la derecha */
+  }
+}
+
+/* Tooltip: .has-tip > (disparador + .tip[role="tooltip"]). Se ve con hover y con foco. */
+.has-tip {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Oculto con display:none (si no, su caja invisible crea scroll horizontal en móvil);
+   allow-discrete + @starting-style mantienen la animación de entrada. */
+.tip {
+  position: absolute;
+  bottom: calc(100% + var(--sp-6px));
+  left: 50%;
+  z-index: var(--z-tooltip);
+  display: none;
+  width: max-content;
+  max-width: min(var(--w-tooltip), 100vw - 2 * var(--sp-16px));
+  padding: var(--sp-6px) var(--sp-10px);
+  border-radius: var(--r-sm);
+  background: var(--surface-invert);
+  color: var(--text-invert);
+  font-size: var(--t-xs);
+  line-height: var(--lh-snug);
+  translate: -50% var(--sp-4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease),
+    translate var(--dur) var(--ease),
+    display var(--dur) allow-discrete,
+    visibility var(--dur) allow-discrete;
+}
+
+.has-tip:hover .tip,
+.has-tip:focus-within .tip {
+  display: block;
+  translate: -50% 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+@starting-style {
+  .has-tip:hover .tip,
+  .has-tip:focus-within .tip {
+    translate: -50% var(--sp-4px);
+    opacity: 0;
+  }
+}
