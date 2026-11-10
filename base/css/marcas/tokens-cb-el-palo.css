@@ -1,0 +1,67 @@
+/* GENERADO por scripts/tokens.mjs desde marcas/cb-el-palo.json — no editar a mano (npm run tokens).
+   CB El Palo. Se carga DESPUÉS de tokens.css. */
+
+@font-face {
+  font-family: "Saira Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fuentes/saira-condensed-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Saira Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fuentes/saira-condensed-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Asap";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fuentes/asap-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --brand-primary: #082654;
+  --brand-on-primary: #ffffff;
+  --brand-secondary: #e65d1e;
+  --font-display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Asap", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Acento de la marca, salvo que el usuario elija otro con data-accent. */
+:root:not([data-accent]) {
+  --accent-1: var(--orange-1);
+  --accent-2: var(--orange-2);
+  --accent-3: var(--orange-3);
+  --accent-4: var(--orange-4);
+  --accent-5: var(--orange-5);
+  --accent-6: var(--orange-6);
+  --accent-7: var(--orange-7);
+  --accent-8: var(--orange-8);
+  --accent-9: var(--orange-9);
+  --accent-10: var(--orange-10);
+  --accent-11: var(--orange-11);
+  --accent-12: var(--orange-12);
+  --accent-solid: var(--orange-solid);
+  --accent-solid-hover: var(--orange-solid-hover);
+  --accent-solid-active: var(--orange-solid-active);
+  --accent-on-solid: var(--orange-on-solid);
+  --accent-fg: var(--orange-fg);
+  --text-accent: var(--accent-fg);
+  --text-link: var(--accent-fg);
+  --border-focus: var(--accent-fg);
+  --border-accent: var(--accent-8);
+  --icon-accent: var(--accent-fg);
+  --accent-soft: var(--accent-3);
+  --accent-soft-hover: var(--accent-4);
+  --accent-soft-fg: var(--accent-fg);
+  --text-link: var(--blue-fg);
+}

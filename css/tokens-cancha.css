@@ -1,0 +1,53 @@
+/* Tokens propios de Cancha Abierta TV (web, buscador y widget).
+   Se cargan DESPUÉS de base/css/tokens.css y de base/css/marcas/tokens-cancha-abierta.css: parten del
+   azul marino y del naranja de la marca (--brand-*) y de los tokens de la base; aquí solo se nombra lo
+   que la base no trae. Las hojas de la web leen estos nombres y los de la base, nunca un valor suelto. */
+:root {
+  /* Azules de la web: el azul marino de la marca con un punto de índigo. */
+  --noche-2: color-mix(in srgb, var(--brand-primary) 94%, var(--indigo-9));
+  --noche-3: color-mix(in srgb, var(--brand-primary) 86%, var(--indigo-9));
+  --noche-4: color-mix(in srgb, var(--brand-primary) 75%, var(--indigo-9));
+  --noche-linea: color-mix(in srgb, var(--brand-primary) 62%, var(--indigo-9));
+  --naranja-claro: color-mix(in srgb, var(--brand-secondary) 80%, var(--brand-on-primary));
+
+  /* Velos y sombras sobre fondo oscuro. */
+  --velo-4: color-mix(in srgb, var(--brand-on-primary) 4%, transparent);
+  --velo-5: color-mix(in srgb, var(--brand-on-primary) 5%, transparent);
+  --velo-7: color-mix(in srgb, var(--brand-on-primary) 7%, transparent);
+  --velo-10: color-mix(in srgb, var(--brand-on-primary) 10%, transparent);
+  --velo-12: color-mix(in srgb, var(--brand-on-primary) 12%, transparent);
+  --velo-18: color-mix(in srgb, var(--brand-on-primary) 18%, transparent);
+  --velo-55: color-mix(in srgb, var(--brand-on-primary) 55%, transparent);
+  --sombra: color-mix(in srgb, var(--surface-scrim) 75%, transparent);
+  --halo-naranja: color-mix(in srgb, var(--brand-secondary) 22%, transparent);
+  --naranja-suave: color-mix(in srgb, var(--brand-secondary) 14%, transparent);
+  --vivo-suave: color-mix(in srgb, var(--danger-solid) 15%, transparent);
+  --vivo-halo: color-mix(in srgb, var(--danger-solid) 25%, transparent);
+
+  /* Parqué de las maquetas y de la simulación. */
+  --parque-1: color-mix(in srgb, var(--amber-9) 30%, var(--brown-9));
+  --parque-2: color-mix(in srgb, var(--parque-1) 94%, var(--neutral-1));
+
+  /* Tipografía de la web (lo de la base cubre el cuerpo; aquí los titulares grandes). */
+  --t-titulo-3: 1.5rem;
+  --t-titulo-2: 1.75rem;
+  --t-seccion: 2.25rem;
+  --t-pagina: 2.5rem;
+  --t-hero: clamp(2.4rem, 7vw, 4.25rem);
+
+  /* Medidas de la portada. */
+  --w-sitio: 70rem;
+  --w-texto: 47.5rem;
+  --logo-cab: 2.25rem;
+  --logo-grande: 5.5rem;
+  --r-movil: 1.75rem;
+  --r-pantalla: 1.25rem;
+  --w-formulario: 22.5rem;
+  --z-rotulo: 1;
+  --z-mosca: 2;
+
+  /* Tiempos de los rótulos en vídeo (no son los de una interfaz: se miden contra el montaje). */
+  --dur-capa: 450ms;
+  --dur-golpe: 900ms;
+  --dur-pulso: 1600ms;
+}

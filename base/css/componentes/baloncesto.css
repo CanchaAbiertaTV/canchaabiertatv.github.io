@@ -1,0 +1,470 @@
+/* Piezas de dominio comunes a nuestros proyectos de baloncesto: escudo, fila de partido,
+   marcador, ficha de jugadora, indicador «en directo», faltas, parciales por cuarto, quinteto y
+   pista de tiros. Las piezas nuevas (desde la 1.0) llevan BEM en español (N23). */
+
+/* ── Escudo: imagen o, si no hay, iniciales sobre el color del equipo (--user) ── */
+.crest {
+  --crest: var(--control-h);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--crest);
+  height: var(--crest);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--user, var(--surface-subtle));
+  color: var(--user-on, var(--text-muted));
+  font-size: calc(var(--crest) * 0.34);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+}
+
+/* Escudo pulsable (cambiar o subir el escudo): sin aspecto de botón. */
+button.crest {
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface-raised);
+}
+
+.crest--sm {
+  --crest: var(--control-h-sm);
+}
+
+.crest--lg {
+  --crest: var(--sp-56px);
+}
+
+/* ── En directo ───────────────────────────────────────────────────── */
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  color: var(--danger-fg);
+  font-size: var(--t-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.live::before {
+  content: "";
+  width: var(--sp-8px);
+  height: var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--danger-solid);
+  animation: latido var(--dur-shimmer) var(--ease) infinite;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Fila de partido ──────────────────────────────────────────────────
+   [hora/fecha] [local] [marcador] [visitante] [estado]. En estrecho: equipos apilados. */
+.match {
+  container: match / inline-size;
+}
+
+.match__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "when  status"
+    "home  hs"
+    "away  as";
+  align-items: center;
+  gap: var(--sp-6px) var(--sp-12px);
+  padding: var(--sp-12px) var(--sp-16px);
+}
+
+.match__when {
+  grid-area: when;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.match__status {
+  grid-area: status;
+  justify-self: end;
+}
+
+.match__team {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10px);
+  min-width: 0;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+}
+
+.match__team span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match__team--home {
+  grid-area: home;
+}
+
+.match__team--away {
+  grid-area: away;
+}
+
+.match__score {
+  font-size: var(--t-h3);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.match__score--home {
+  grid-area: hs;
+}
+
+.match__score--away {
+  grid-area: as;
+}
+
+/* Ganador en negrita, perdedor apagado. */
+.match .is-loser {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+@container match (min-width: 40rem) {
+  .match__in {
+    grid-template-columns: var(--w-match-side) minmax(0, 1fr) auto auto auto minmax(0, 1fr) var(--w-match-side);
+    grid-template-areas: "when home hs sep as away status";
+  }
+
+  .match__team--away {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .match__in::after {
+    content: "–";
+    grid-area: sep;
+    color: var(--text-muted);
+  }
+
+  /* Sin jugar (marcadores vacíos): sin guion separador. */
+  .match__in:has(.match__score:empty)::after {
+    content: "";
+  }
+
+  .match__status,
+  .match__when {
+    white-space: nowrap;
+  }
+}
+
+/* ── Marcador ─────────────────────────────────────────────────────── */
+/* Columnas con mínimo de CONTENIDO: dentro de una caja que se ajusta a lo que lleva (marcador
+   superpuesto al vídeo), minmax(0, …) las encogía hasta pisarse. */
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+  align-items: center;
+  gap: var(--sp-16px);
+}
+
+/* Escudo arriba y nombre debajo: así el mínimo de cada lado es la palabra más larga y el
+   marcador cabe a 390 px incluso dentro de una tarjeta. */
+.scoreboard__team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6px);
+  min-width: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.scoreboard__score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-12px);
+  font-size: var(--t-num-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard__score small {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: var(--t-body);
+}
+
+.scoreboard__clock {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+}
+
+/* ── Ficha de jugadora: foto arriba, «#dorsal APELLIDO» debajo ──────
+   Sin foto: iniciales sobre el color del equipo (--user). */
+.player {
+  display: flex;
+  flex-direction: column;
+  width: var(--w-player);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  text-align: center;
+}
+
+button.player {
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color var(--dur) var(--ease),
+    translate var(--dur) var(--ease);
+}
+
+button.player:hover {
+  border-color: var(--border-control);
+  translate: 0 calc(-1 * var(--sp-2px));
+}
+
+.player[aria-pressed="true"] {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 1px var(--accent-solid);
+}
+
+.player__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--user, var(--surface-subtle));
+  color: var(--user-on, var(--text-muted));
+  font-size: var(--t-h2);
+  font-weight: var(--fw-bold);
+}
+
+.player__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.player__name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--sp-4px);
+  padding: var(--sp-4px) var(--sp-6px);
+  overflow: hidden;
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.player__number {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.player--off {
+  opacity: 0.5;
+}
+
+/* Rejilla de fichas que se adapta al ancho. */
+.players {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--w-player), 1fr));
+  gap: var(--sp-8px);
+}
+
+.players > .player {
+  width: auto;
+}
+
+/* Dorsal suelto (tablas, listas). */
+.dorsal {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0 var(--sp-4px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-subtle);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Faltas de equipo: cinco puntos; con bonus, el quinto en rojo ──────
+   <span class="faltas faltas--bonus" role="img" aria-label="4 faltas, bonus">
+     <i class="faltas__punto es-activa"></i>… (cinco) </span> */
+.faltas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+}
+
+.faltas__punto {
+  width: var(--sp-8px);
+  height: var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--border);
+}
+
+.faltas__punto.es-activa {
+  background: var(--warning-solid);
+}
+
+.faltas--bonus .faltas__punto:last-child {
+  background: var(--danger-solid);
+}
+
+/* ── Parciales por cuarto: tabla compacta, el cuarto en juego resaltado ──
+   <table class="cuartos"><thead><tr><th scope="col">Equipo</th><th scope="col">1</th>…
+   La celda del cuarto en juego lleva .es-actual (en la cabecera y en las dos filas). */
+.cuartos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.cuartos th,
+.cuartos td {
+  padding: var(--sp-4px) var(--sp-6px);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.cuartos thead th {
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.cuartos tbody th {
+  max-width: 0;
+  overflow: hidden;
+  font-weight: var(--fw-semibold);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* El primer hueco se queda con lo que sobre; los cuartos, lo justo. */
+.cuartos th:first-child {
+  width: 100%;
+  text-align: left;
+}
+
+.cuartos .es-actual {
+  background: var(--accent-soft);
+  color: var(--accent-soft-fg);
+}
+
+.cuartos__total {
+  font-weight: var(--fw-bold);
+}
+
+/* ── Quinteto en pista: dorsal y apellido; en columna en el móvil y en fila desde 30 rem ──
+   <div class="quinteto"><ul class="quinteto__lista"><li class="quinteto__jugadora">
+   <span class="dorsal">7</span><span class="quinteto__nombre">PRIETO</span></li>…</ul></div>
+   (el bloque es el contenedor: la rejilla cambia con SU ancho, no con el de la pantalla) */
+.quinteto {
+  container-type: inline-size;
+}
+
+.quinteto__lista {
+  display: grid;
+  gap: var(--sp-4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quinteto__jugadora {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-width: 0;
+}
+
+.quinteto__nombre {
+  overflow: hidden;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@container (min-width: 30rem) {
+  .quinteto__lista {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .quinteto__jugadora {
+    flex-direction: column;
+    gap: var(--sp-4px);
+    text-align: center;
+  }
+
+  .quinteto__nombre {
+    max-width: 100%;
+  }
+}
+
+/* ── Pista: media pista FIBA a escala (css/pista.svg, en decímetros: 150 × 140) ──
+   Los tiros se pintan en el MISMO sistema de coordenadas, como atributos del SVG (no style):
+   <svg class="pista-tiros" viewBox="0 0 150 140" role="img" aria-label="Mapa de tiro">
+     <use href="base/css/pista.svg#pista-media" />
+     <circle class="pista-tiros__tiro pista-tiros__tiro--dentro" cx="75" cy="40" r="2.5" /> </svg>
+   Las líneas heredan el trazo de .pista-tiros a través del <use>. */
+.pista-tiros {
+  display: block;
+  width: 100%;
+  aspect-ratio: 15 / 14;
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+  fill: none;
+  stroke: var(--border-control);
+}
+
+.pista-tiros__tiro {
+  stroke: var(--surface-raised);
+}
+
+.pista-tiros__tiro--dentro {
+  fill: var(--success-solid);
+}
+
+.pista-tiros__tiro--fuera {
+  fill: var(--danger-solid);
+}

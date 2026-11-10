@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Cancha Abierta TV · Acceso</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="base/css/fuentes.css">
+<link rel="stylesheet" href="base/css/tokens.css">
+<link rel="stylesheet" href="base/css/marcas/tokens-cancha-abierta.css">
+<link rel="stylesheet" href="css/tokens-cancha.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: var(--sp-16px);
+    background: var(--brand-primary); color: var(--text); font: var(--t-body)/var(--lh-normal) var(--font-sans); }
+  form { width: 100%; max-width: var(--w-formulario); background: var(--noche-3); border: 1px solid var(--noche-linea);
+    border-radius: var(--r-xl); padding: var(--sp-28px) var(--sp-24px); display: grid; gap: var(--sp-14px); }
+  h1 { margin: 0; font: 800 var(--t-titulo-2)/1.1 var(--font-display); letter-spacing: var(--tr-wide); text-transform: uppercase; }
+  p { margin: 0; color: var(--text-muted); font-size: var(--t-sm); }
+  input { width: 100%; padding: var(--sp-12px) var(--sp-14px); border-radius: var(--r-md); border: 1px solid var(--noche-linea);
+    background: var(--brand-primary); color: var(--text); font: inherit; }
+  input:focus { outline: 2px solid var(--brand-secondary); outline-offset: 1px; }
+  button { padding: var(--sp-12px) var(--sp-14px); border: 0; border-radius: var(--r-pill); background: var(--brand-secondary);
+    color: var(--brand-primary); font: var(--fw-semibold) var(--t-body) var(--font-sans); cursor: pointer; }
+  .err { color: var(--danger-fg); min-height: 1.5em; }
+  .recordar { display: flex; gap: var(--sp-8px); align-items: center; font-size: var(--t-sm); color: var(--text-muted); }
+  .recordar input { width: auto; }
+</style>
+</head>
+<body>
+<form id="f" autocomplete="on">
+  <h1>Cancha Abierta TV</h1>
+  <p>Web privada por ahora. Escribe la contraseña para entrar.</p>
+  <input id="clave" type="password" name="password" autocomplete="current-password" placeholder="Contraseña" required autofocus>
+  <label class="recordar">
+    <input id="recordar" type="checkbox" checked> Recordar en este dispositivo
+  </label>
+  <button type="submit">Entrar</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+  var HASH = '44407a4f06c0092b913c93ec9dbee9b560cfb9cabbb71841bbced079d3b6a465';
+  var KEY = 'cancha-abierta:acceso';
+  function destino() {
+    var v = new URLSearchParams(location.search).get('v') || 'index.html';
+    // Solo rutas de esta web: nada de «//otro.sitio» ni esquemas.
+    if (/^[a-z]+:|^\/\//i.test(v) || v.indexOf('acceso.html') === 0) v = 'index.html';
+    return v.replace(/^\/+/, '');
+  }
+  async function sha256(t) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  document.getElementById('f').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var h = await sha256('cancha-abierta:' + document.getElementById('clave').value.trim());
+    if (h !== HASH) { document.getElementById('err').textContent = 'Contraseña incorrecta.'; return; }
+    var store = document.getElementById('recordar').checked ? 'localStorage' : 'sessionStorage';
+    try { window[store].setItem(KEY, HASH); } catch (err) { /* sin almacenamiento: entra igual esta vez */ }
+    location.replace(destino());
+  });
+</script>
+</body>
+</html>

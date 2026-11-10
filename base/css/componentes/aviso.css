@@ -1,0 +1,64 @@
+/* Aviso (alert): mensaje en línea con icono, título opcional y acciones.
+   role="status" para info/éxito; role="alert" solo para errores que interrumpen. */
+
+.alert {
+  --_bg: var(--surface-subtle);
+  --_fg: var(--text);
+  --_border: var(--border);
+  --_icon: var(--icon);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-4px) var(--sp-12px);
+  padding: var(--sp-12px) var(--sp-16px);
+  border: 1px solid var(--_border);
+  border-radius: var(--r-lg);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--t-sm);
+}
+
+.alert > .icon {
+  grid-row: span 3;
+  margin-top: var(--sp-2px);
+  color: var(--_icon);
+}
+
+.alert__title {
+  font-weight: var(--fw-semibold);
+}
+
+.alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8px);
+  margin-top: var(--sp-8px);
+}
+
+.alert--info {
+  --_bg: var(--info-soft);
+  --_fg: var(--info-fg);
+  --_border: var(--info-border);
+  --_icon: var(--info-fg);
+}
+
+.alert--success {
+  --_bg: var(--success-soft);
+  --_fg: var(--success-fg);
+  --_border: var(--success-border);
+  --_icon: var(--success-fg);
+}
+
+.alert--warning {
+  --_bg: var(--warning-soft);
+  --_fg: var(--warning-fg);
+  --_border: var(--warning-border);
+  --_icon: var(--warning-fg);
+}
+
+.alert--danger {
+  --_bg: var(--danger-soft);
+  --_fg: var(--danger-fg);
+  --_border: var(--danger-border);
+  --_icon: var(--danger-fg);
+}

@@ -1,0 +1,118 @@
+/* Tabla de datos: .table-wrap da el desplazamiento horizontal; cabecera pegajosa; cifras
+   alineadas a la derecha con números tabulares (.num). Va dentro de .card--flush. */
+
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--sp-10px) var(--sp-16px);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-raise);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Cabecera ordenable: <th aria-sort="ascending|descending|none"><button>Nombre <svg class="icon"></button>. */
+.table th[aria-sort] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.table th[aria-sort] > button:hover,
+.table th[aria-sort="ascending"] > button,
+.table th[aria-sort="descending"] > button {
+  color: var(--text);
+}
+
+.table th[aria-sort="none"] > button .icon {
+  opacity: 0.45;
+}
+
+/* Columna que se ajusta a lo que lleva (foto, dorsal, interruptor). */
+.table .cell-fit {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* Columna de acciones: ajustada y pegada a la derecha al desplazar en horizontal. */
+.table .cell-actions {
+  position: sticky;
+  right: 0;
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+  background: var(--surface-raised);
+}
+
+.table thead .cell-actions {
+  background: var(--surface-subtle);
+}
+
+.table--compact th,
+.table--compact td {
+  padding: var(--sp-6px) var(--sp-12px);
+}
+
+/* Celda con avatar + nombre + dato secundario. */
+/* El nombre no se parte: en estrecho la tabla hace scroll horizontal (.table-wrap). */
+.cell-person {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10px);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.cell-person__sub {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+}
