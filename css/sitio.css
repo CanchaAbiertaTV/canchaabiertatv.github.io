@@ -1,0 +1,91 @@
+/* Cancha Abierta TV · portada (index.html). Colores del logo: azul marino, naranja, blanco.
+   Móvil primero; las rejillas se abren con container queries, no con el ancho de la ventana. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--brand-primary); color: var(--brand-on-primary); font: 400 var(--t-body)/1.6 Inter, system-ui, sans-serif; }
+img { max-width: 100%; display: block; }
+a { color: var(--naranja-claro); }
+h1, h2, h3 { font-family: "Barlow Condensed", Inter, sans-serif; font-weight: 800; line-height: 1.05; margin: 0; letter-spacing: .01em; }
+h2 { font-size: var(--t-seccion); text-transform: uppercase; }
+h3 { font-size: var(--t-titulo-3); }
+p { margin: 0; }
+.envoltura { width: 100%; max-width: var(--w-sitio); margin: 0 auto; padding: 0 var(--sp-16px); container-type: inline-size; }
+/* Las rejillas de la PROPIA .envoltura (héroe, Android/iPhone) se miden contra la sección de fuera. */
+.heroe, .seccion { container-type: inline-size; }
+
+/* ── Cabecera ── */
+.cabecera { position: sticky; top: 0; z-index: var(--z-sticky); background: color-mix(in srgb, var(--brand-primary) 88%, transparent); backdrop-filter: blur(var(--sp-10px)); border-bottom: 1px solid var(--noche-linea); }
+.cabecera .envoltura { display: flex; align-items: center; gap: var(--sp-12px); min-height: var(--h-appbar); }
+.marca { display: flex; align-items: center; gap: var(--sp-8px); color: var(--brand-on-primary); text-decoration: none; font: 800 var(--t-h3)/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+.marca img { width: var(--logo-cab); height: var(--logo-cab); }
+.menu { display: none; margin-left: auto; gap: var(--sp-24px); }
+.menu a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: var(--t-xs); }
+.menu a:hover { color: var(--brand-on-primary); }
+.cabecera .btn { margin-left: auto; }
+@container (min-width: 820px) { .menu { display: flex; } .cabecera .btn { margin-left: 0; } }
+
+/* Botones, tarjetas, avisos, etiquetas y preguntas: `.btn`, `.card`, `.alert`, `.badge` y `.disclosure` de base-diseno. */
+
+/* ── Portada (héroe) ── */
+.heroe { position: relative; overflow: hidden; padding: var(--sp-48px) 0 var(--sp-64px); }
+.heroe::before { content: ""; position: absolute; inset: -40% -20% auto; height: 120%; background: radial-gradient(closest-side, var(--halo-naranja), transparent 70%); pointer-events: none; }
+.heroe .envoltura { position: relative; display: grid; gap: var(--sp-48px); align-items: center; }
+@container (min-width: 900px) { .heroe .envoltura { grid-template-columns: 1fr 1.1fr; } }
+.etiqueta { display: inline-flex; align-items: center; gap: var(--sp-8px); padding: var(--sp-4px) var(--sp-12px); border-radius: var(--r-pill); background: var(--vivo-suave); color: var(--danger-fg); font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; }
+.etiqueta::before { content: ""; width: var(--sp-8px); height: var(--sp-8px); border-radius: 50%; background: var(--danger-solid); box-shadow: 0 0 0 var(--sp-4px) var(--vivo-halo); }
+.heroe h1 { font-size: var(--t-hero); text-transform: uppercase; margin: var(--sp-16px) 0; }
+.heroe h1 em { font-style: normal; color: var(--brand-secondary); }
+.heroe .entrada { color: var(--text-muted); font-size: var(--t-h3); max-width: 34em; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--sp-12px); margin-top: var(--sp-32px); }
+.nota { color: var(--text-muted); font-size: var(--t-xs); margin-top: var(--sp-16px); }
+
+/* Maqueta: un móvil en horizontal con la cámara y el marcador encima (equipos ficticios). */
+.movil { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-movil); padding: var(--sp-10px); background: var(--neutral-1); box-shadow: var(--shadow-xl), inset 0 0 0 2px var(--noche-linea); container-type: inline-size; }
+.pantalla { position: relative; height: 100%; border-radius: var(--r-pantalla); overflow: hidden;
+  background:
+    linear-gradient(180deg, transparent, var(--sombra)),
+    repeating-linear-gradient(90deg, var(--parque-2) 0 7%, var(--parque-1) 7% 14%),
+    var(--parque-2); }
+.pantalla::before { content: ""; position: absolute; left: 50%; top: 18%; width: 34%; aspect-ratio: 1; transform: translateX(-50%); border: 2px solid var(--velo-55); border-radius: 50%; }
+.pantalla::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--velo-55); }
+.mosca { position: absolute; right: 3.5%; top: 5%; width: 9%; opacity: .85; z-index: var(--z-mosca); }
+/* El marcador es el widget real en un iframe transparente encima del parqué. */
+.widget { position: absolute; inset: 0; z-index: var(--z-rotulo); width: 100%; height: 100%; border: 0; background: transparent; pointer-events: none;
+  color-scheme: normal; /* el mismo que el widget: si no coincide, el navegador pinta el iframe opaco (blanco) */ }
+
+/* ── Secciones ── */
+.seccion { padding: var(--sp-64px) 0; border-top: 1px solid var(--noche-linea); }
+.seccion--alt { background: var(--noche-2); }
+.cabeza { max-width: 44em; margin-bottom: var(--sp-32px); }
+.cabeza--bloque { margin: var(--sp-12px) 0 0; color: var(--text-muted); }
+.texto-bloque { margin-top: var(--sp-12px); color: var(--text-muted); }
+.texto-bloque b { color: var(--brand-on-primary); }
+.cabeza p { color: var(--text-muted); font-size: var(--t-h3); margin-top: var(--sp-12px); }
+.antetitulo { color: var(--brand-secondary); font-weight: 800; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; margin-bottom: var(--sp-8px); }
+
+.rejilla { display: grid; gap: var(--sp-16px); }
+@container (min-width: 640px) { .rejilla--2, .rejilla--3 { grid-template-columns: repeat(2, 1fr); } }
+@container (min-width: 960px) { .rejilla--3 { grid-template-columns: repeat(3, 1fr); } }
+.card h3 { margin-bottom: var(--sp-8px); }
+.card p { color: var(--text-muted); }
+.icono { width: var(--control-h-lg); height: var(--control-h-lg); border-radius: var(--r-lg); display: grid; place-items: center; background: var(--naranja-suave); color: var(--brand-secondary); margin-bottom: var(--sp-16px); }
+.icono svg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+
+.pasos { counter-reset: paso; }
+.paso { position: relative; padding-top: var(--sp-48px); }
+.paso::before { counter-increment: paso; content: counter(paso); position: absolute; top: var(--sp-16px); left: var(--sp-24px); width: var(--sp-40px); height: var(--sp-40px); border-radius: 50%; display: grid; place-items: center; background: var(--brand-secondary); color: var(--brand-primary); font: 800 var(--t-h3)/1 "Barlow Condensed", sans-serif; }
+.paso { padding: calc(var(--sp-24px) + var(--sp-48px)) var(--sp-24px) var(--sp-24px); }
+
+/* Descarga e iPhone: dos bloques lado a lado con ancho */
+.bloque { display: grid; gap: var(--sp-24px); align-items: start; }
+@container (min-width: 900px) { .bloque { grid-template-columns: 1fr 1fr; gap: var(--sp-48px); } }
+.lista { margin: var(--sp-16px) 0 0; padding-left: var(--sp-24px); color: var(--text-muted); }
+.lista li + li { margin-top: var(--sp-8px); }
+.lista b { color: var(--brand-on-primary); }
+.plataformas { display: flex; flex-wrap: wrap; gap: var(--sp-8px); margin-top: var(--sp-16px); }
+
+/* Pie */
+.pie { padding: var(--sp-48px) 0; border-top: 1px solid var(--noche-linea); color: var(--text-muted); font-size: var(--t-xs); }
+.pie .envoltura { display: grid; gap: var(--sp-16px); }
+.pie nav { display: flex; flex-wrap: wrap; gap: var(--sp-16px); }
+.pie a { color: var(--text-muted); }

@@ -1,0 +1,209 @@
+/* Casilla, opción e interruptor sobre inputs NATIVOS (teclado y lectores gratis).
+   <label class="check"><input type="checkbox"> Texto</label>
+   <label class="check"><input type="radio" name="x"> Texto</label>
+   <label class="switch"><input type="checkbox" role="switch"> Texto</label>
+   <label class="mi-fila"><input type="checkbox" role="switch" class="switch"> Texto</label>  (solo el input, sin tocar la fila) */
+
+.check,
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.switch {
+  font-family: var(--control-font);
+  letter-spacing: var(--control-tracking);
+  text-transform: var(--control-case);
+}
+
+.check input,
+.switch input,
+input.switch {
+  appearance: none;
+  flex: none;
+  margin: 0;
+  border: 1px solid var(--border-control);
+  background: var(--surface-raised);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.check input {
+  display: grid;
+  place-content: center;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  border-radius: var(--r-xs);
+}
+
+.check input[type="radio"] {
+  border-radius: var(--r-pill);
+}
+
+.check input:hover,
+.switch input:hover,
+input.switch:hover {
+  border-color: var(--border-control-hover);
+}
+
+.check input:checked {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+}
+
+/* Marca: un recuadro con máscara, teñido con el color sobre-sólido. */
+.check input::before {
+  content: "";
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+  background: var(--accent-on-solid);
+  scale: 0;
+  transition: scale var(--dur-fast) var(--ease);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.check input[type="radio"]::before {
+  width: var(--sp-8px);
+  height: var(--sp-8px);
+  border-radius: var(--r-pill);
+  mask: none;
+}
+
+.check input:checked::before {
+  scale: 1;
+}
+
+.check input:indeterminate {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+}
+
+.check input:indeterminate::before {
+  height: 2px;
+  scale: 1;
+  mask: none;
+}
+
+/* Interruptor */
+.switch input,
+input.switch {
+  position: relative;
+  width: calc(var(--icon-size-md) * 1.8);
+  height: var(--icon-size-md);
+  border-radius: var(--r-pill);
+  background: var(--surface-pressed);
+}
+
+.switch input::before,
+input.switch::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: calc(var(--icon-size-md) - var(--sp-4px));
+  height: calc(var(--icon-size-md) - var(--sp-4px));
+  border-radius: var(--r-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  transition: translate var(--dur) var(--ease-spring);
+}
+
+.switch input:checked,
+input.switch:checked {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+}
+
+.switch input:checked::before,
+input.switch:checked::before {
+  translate: calc(var(--icon-size-md) * 0.8) 0;
+  background: var(--accent-on-solid);
+}
+
+/* Mixto (varios elementos con valores distintos): la bola a medio camino. */
+.switch input:indeterminate::before,
+input.switch:indeterminate::before {
+  translate: calc(var(--icon-size-md) * 0.4) 0;
+}
+
+.check input:disabled,
+.switch input:disabled,
+input.switch:disabled {
+  border-color: var(--border);
+  background: var(--surface-disabled);
+  cursor: not-allowed;
+}
+
+/* Marcado y deshabilitado (p. ej. botoneras de serie, solo lectura): se sigue viendo encendido, apagado de tono. */
+.switch input:checked:disabled,
+input.switch:checked:disabled {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent-solid) 45%, var(--surface-disabled));
+}
+
+.check:has(input:disabled),
+.switch:has(input:disabled) {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* Control segmentado: radios nativos con aspecto de pastillas. */
+.segmented {
+  display: inline-flex;
+  padding: var(--sp-2px);
+  gap: var(--sp-2px);
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+  max-width: 100%;
+  /* La zona de toque (pseudo de 44 px de sus botones) no puede recortarse: nada de overflow. El recorte visual de lo que
+     sobresale (la sombra del botón activo) lo hace la máscara, que no afecta al toque. Si no caben, saltan de línea. */
+  flex-wrap: wrap;
+  mask: linear-gradient(var(--text), var(--text)) no-clip no-repeat;
+}
+
+.segmented label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  min-height: calc(var(--control-h) - 2 * var(--sp-2px));
+  padding: 0 var(--sp-12px);
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+  font-family: var(--control-font);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--control-tracking);
+  text-transform: var(--control-case);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label:hover {
+  color: var(--text);
+}
+
+.segmented label:has(input:checked) {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: 0;
+}

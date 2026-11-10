@@ -1,0 +1,158 @@
+/* Campos: .field envuelve etiqueta + control + ayuda/error.
+   Error: aria-invalid="true" en el control y .field__error con su id en aria-describedby. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6px);
+  min-width: 0;
+}
+
+.field__label {
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+}
+
+/* <fieldset class="field"><legend class="field__label">: la leyenda no es elemento flex, así que
+   el gap no la separa; se le da el mismo aire a mano. */
+legend.field__label {
+  margin-bottom: var(--sp-6px);
+  padding: 0;
+}
+
+.field__label .req {
+  color: var(--danger-fg);
+}
+
+.field__hint {
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  font-size: var(--t-xs);
+  color: var(--danger-fg);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 0 var(--sp-12px);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--t-sm);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+/* Pequeño: a la altura de .btn--sm y .segmented--sm, para barras de herramientas y cabeceras. */
+.input--sm,
+.select--sm {
+  min-height: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding-inline: var(--sp-8px);
+  font-size: var(--t-xs);
+}
+
+.select.select--sm {
+  padding-right: var(--sp-32px);
+}
+
+.select-wrap:has(.select--sm)::after {
+  right: var(--sp-8px);
+}
+
+.textarea {
+  display: block; /* inline-block dejaba el hueco de la línea de texto debajo (pizarra 07-12) */
+  min-height: calc(var(--control-h) * 2.5);
+  padding-block: var(--sp-8px);
+  line-height: var(--lh-normal);
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--border-control-hover);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 1px var(--border-focus);
+}
+
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--danger-fg);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  background: var(--surface-disabled);
+  border-color: var(--border);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* Select nativo con flecha propia (máscara: se tiñe con el color del texto). */
+.select-wrap {
+  position: relative;
+  display: block;
+}
+
+.select {
+  appearance: none;
+  padding-right: var(--sp-40px);
+  cursor: pointer;
+}
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--sp-12px);
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  translate: 0 -50%;
+  background: var(--icon);
+  pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Campo con icono delante (búsqueda). */
+.input-icon {
+  position: relative;
+  display: block;
+}
+
+.input-icon > .icon {
+  position: absolute;
+  top: 50%;
+  left: var(--sp-12px);
+  translate: 0 -50%;
+  color: var(--icon-muted);
+  pointer-events: none;
+}
+
+.input-icon > .input {
+  padding-left: var(--sp-40px);
+}

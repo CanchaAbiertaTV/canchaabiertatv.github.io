@@ -1,0 +1,180 @@
+/* Base: reset mínimo, tipografía y utilidades. Solo tokens (npm run valores lo vigila). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: var(--lh-normal);
+  color: var(--text);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--t-h1);
+}
+
+h2 {
+  font-size: var(--t-h2);
+}
+
+h3 {
+  font-size: var(--t-h3);
+  letter-spacing: var(--tr-normal);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--text-link);
+  text-underline-offset: 0.2em;
+}
+
+/* Solo imágenes y vídeo. Los <svg> NO: son iconos con su tamaño (.icon), y un max-width en %
+   dentro de una celda o caja que se ajusta al contenido hacía que su mínimo contara como 0 y
+   los botones de icono se salieran de su columna (tabla de Gestión del Scout Vídeo, 16-11). */
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Utilidades de texto ───────────────────────────────────────────── */
+.t-display {
+  font-size: var(--t-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--tr-tight);
+}
+
+.t-muted {
+  color: var(--text-muted);
+}
+
+.t-sm {
+  font-size: var(--t-sm);
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Iconos ────────────────────────────────────────────────────────── */
+.icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--md {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.icon--lg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important; /* valores-ok: apagar movimiento · bem-ok: la preferencia del usuario manda */
+    animation-iteration-count: 1 !important; /* valores-ok: apagar movimiento · bem-ok: la preferencia del usuario manda */
+    transition-duration: 0.01ms !important; /* valores-ok: apagar movimiento · bem-ok: la preferencia del usuario manda */
+  }
+}
+
+/* Modo compacto (herramientas densas, como el Scout Vídeo): `data-density="compact"` en <html> o
+   en una región. Cuerpo a 14 px; los títulos y las etiquetas (12 px) no cambian. */
+[data-density="compact"] {
+  --t-body-lg: var(--t-compact-body-lg);
+  --t-body: var(--t-compact-body);
+  --t-sm: var(--t-compact-sm);
+  --t-xs: var(--t-compact-xs);
+  --control-h-sm: var(--control-h-compact-sm);
+  --control-h: var(--control-h-compact);
+  --control-h-lg: var(--control-h-compact-lg);
+}
+
+/* En <html> NO se toca font-size: cambiaría la base de los rem y encogería todo (12,25 px).
+   Ahí ya lo aplica `body`; en una región sí hace falta. */
+[data-density="compact"]:not(:root) {
+  font-size: var(--t-body);
+}

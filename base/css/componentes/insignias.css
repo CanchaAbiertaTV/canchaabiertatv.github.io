@@ -1,0 +1,165 @@
+/* Insignia (badge): etiqueta corta de estado o categoría.
+   Estado: --info --success --warning --danger --accent. Sólida: --solid.
+   Categoría (sin significado): data-cat="blue|cyan|teal|green|lime|amber|orange|red|pink|purple|violet|brown". */
+
+.badge {
+  --_bg: var(--surface-subtle);
+  --_fg: var(--text-muted);
+  --_solid: var(--neutral-solid);
+  --_on-solid: var(--neutral-on-solid);
+  --_borde: var(--border-subtle);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  min-height: var(--sp-20px);
+  padding: 0 var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--control-font);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--control-tracking);
+  text-transform: var(--control-case);
+  white-space: nowrap;
+}
+
+.badge > .icon {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
+.badge--solid {
+  background: var(--_solid);
+  color: var(--_on-solid);
+}
+
+.badge--accent {
+  --_bg: var(--accent-soft);
+  --_fg: var(--accent-soft-fg);
+  --_solid: var(--accent-solid);
+  --_on-solid: var(--accent-on-solid);
+  --_borde: var(--accent-8);
+}
+
+.badge--info {
+  --_bg: var(--info-soft);
+  --_fg: var(--info-fg);
+  --_solid: var(--info-solid);
+  --_on-solid: var(--info-on-solid);
+  --_borde: var(--info-border);
+}
+
+.badge--success {
+  --_bg: var(--success-soft);
+  --_fg: var(--success-fg);
+  --_solid: var(--success-solid);
+  --_on-solid: var(--success-on-solid);
+  --_borde: var(--success-border);
+}
+
+.badge--warning {
+  --_bg: var(--warning-soft);
+  --_fg: var(--warning-fg);
+  --_solid: var(--warning-solid);
+  --_on-solid: var(--warning-on-solid);
+  --_borde: var(--warning-border);
+}
+
+.badge--danger {
+  --_bg: var(--danger-soft);
+  --_fg: var(--danger-fg);
+  --_solid: var(--danger-solid);
+  --_on-solid: var(--danger-on-solid);
+  --_borde: var(--danger-border);
+}
+
+.badge--conflict {
+  --_bg: var(--conflict-soft);
+  --_fg: var(--conflict-fg);
+  --_solid: var(--conflict-solid);
+  --_on-solid: var(--conflict-on-solid);
+  --_borde: var(--conflict-border);
+}
+
+/* En caja: borde del color del estado, esquina corta y rótulo en mayúsculas de la fuente de marca.
+   Estado de una sesión, un jugador o una importación (Fue, Pendiente, Conflicto...). Siempre con icono o texto. */
+.badge--caja {
+  min-height: var(--sp-24px);
+  border: 1px solid var(--_borde);
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-size: var(--t-xs);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.badge--caja > .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke-width: 2.5;
+}
+
+/* Sobre la superficie en vez de sobre su tono suave (cancelado, movido). */
+.badge--hueco {
+  background: var(--surface-raised);
+}
+
+/* Fuera del equipo o del club: borde discontinuo. */
+.badge--baja {
+  border-style: dashed;
+  border-color: var(--border);
+}
+
+/* Icono y cifra (pendientes de pasar lista): sin palabras, el texto va en `title`. */
+.badge--cifra {
+  gap: var(--sp-2px);
+  padding: 0 var(--sp-6px);
+  font-variant-numeric: tabular-nums;
+}
+
+a.badge--cifra,
+a.badge--cifra:hover {
+  text-decoration: none;
+}
+
+a.badge--cifra:hover,
+a.badge--cifra:focus-visible {
+  border-color: var(--_fg);
+}
+
+/* Punto de estado delante del texto (en directo, pendiente...). */
+.badge--dot::before {
+  content: "";
+  width: var(--sp-6px);
+  height: var(--sp-6px);
+  border-radius: var(--r-pill);
+  background: currentColor;
+}
+
+/* Categorías: cualquier componente puede leer --cat-soft / --cat-fg / --cat-solid / --cat-on-solid. */
+[data-cat] {
+  --_bg: var(--cat-soft);
+  --_fg: var(--cat-fg);
+  --_solid: var(--cat-solid);
+  --_on-solid: var(--cat-on-solid);
+}
+
+[data-cat="blue"] { --cat-soft: var(--cat-blue-soft); --cat-fg: var(--cat-blue-fg); --cat-solid: var(--cat-blue-solid); --cat-on-solid: var(--cat-blue-on-solid); }
+[data-cat="cyan"] { --cat-soft: var(--cat-cyan-soft); --cat-fg: var(--cat-cyan-fg); --cat-solid: var(--cat-cyan-solid); --cat-on-solid: var(--cat-cyan-on-solid); }
+[data-cat="teal"] { --cat-soft: var(--cat-teal-soft); --cat-fg: var(--cat-teal-fg); --cat-solid: var(--cat-teal-solid); --cat-on-solid: var(--cat-teal-on-solid); }
+[data-cat="green"] { --cat-soft: var(--cat-green-soft); --cat-fg: var(--cat-green-fg); --cat-solid: var(--cat-green-solid); --cat-on-solid: var(--cat-green-on-solid); }
+[data-cat="lime"] { --cat-soft: var(--cat-lime-soft); --cat-fg: var(--cat-lime-fg); --cat-solid: var(--cat-lime-solid); --cat-on-solid: var(--cat-lime-on-solid); }
+[data-cat="amber"] { --cat-soft: var(--cat-amber-soft); --cat-fg: var(--cat-amber-fg); --cat-solid: var(--cat-amber-solid); --cat-on-solid: var(--cat-amber-on-solid); }
+[data-cat="orange"] { --cat-soft: var(--cat-orange-soft); --cat-fg: var(--cat-orange-fg); --cat-solid: var(--cat-orange-solid); --cat-on-solid: var(--cat-orange-on-solid); }
+[data-cat="red"] { --cat-soft: var(--cat-red-soft); --cat-fg: var(--cat-red-fg); --cat-solid: var(--cat-red-solid); --cat-on-solid: var(--cat-red-on-solid); }
+[data-cat="pink"] { --cat-soft: var(--cat-pink-soft); --cat-fg: var(--cat-pink-fg); --cat-solid: var(--cat-pink-solid); --cat-on-solid: var(--cat-pink-on-solid); }
+[data-cat="purple"] { --cat-soft: var(--cat-purple-soft); --cat-fg: var(--cat-purple-fg); --cat-solid: var(--cat-purple-solid); --cat-on-solid: var(--cat-purple-on-solid); }
+[data-cat="violet"] { --cat-soft: var(--cat-violet-soft); --cat-fg: var(--cat-violet-fg); --cat-solid: var(--cat-violet-solid); --cat-on-solid: var(--cat-violet-on-solid); }
+[data-cat="brown"] { --cat-soft: var(--cat-brown-soft); --cat-fg: var(--cat-brown-fg); --cat-solid: var(--cat-brown-solid); --cat-on-solid: var(--cat-brown-on-solid); }
+[data-cat="aqua"] { --cat-soft: var(--cat-aqua-soft); --cat-fg: var(--cat-aqua-fg); --cat-solid: var(--cat-aqua-solid); --cat-on-solid: var(--cat-aqua-on-solid); }
+[data-cat="teal-gray"] { --cat-soft: var(--cat-teal-gray-soft); --cat-fg: var(--cat-teal-gray-fg); --cat-solid: var(--cat-teal-gray-solid); --cat-on-solid: var(--cat-teal-gray-on-solid); }
+[data-cat="teal-deep"] { --cat-soft: var(--cat-teal-deep-soft); --cat-fg: var(--cat-teal-deep-fg); --cat-solid: var(--cat-teal-deep-solid); --cat-on-solid: var(--cat-teal-deep-on-solid); }

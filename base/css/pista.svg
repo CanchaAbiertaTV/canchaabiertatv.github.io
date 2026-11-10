@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Media pista FIBA a escala, en DECÍMETROS (15 × 14 m → 150 × 140); la línea de fondo arriba
+       (y = 0) y el centro del campo abajo (y = 140). Aro a 1,575 m del fondo; tablero a 1,2 m;
+       zona de 4,9 × 5,8 m; triple a 6,75 m (0,9 m de las bandas en las esquinas); semicírculo de
+       no carga de 1,25 m; círculos de 1,8 m. Sin colores: el trazo lo hereda de .pista
+       (css/componentes/baloncesto.css). Líneas de 5 cm. -->
+  <symbol id="pista-media" viewBox="0 0 150 140">
+    <g stroke-width="0.5">
+      <rect x="0" y="0" width="150" height="140" />
+      <rect x="50.5" y="0" width="49" height="58" />
+      <circle cx="75" cy="58" r="18" />
+      <path d="M9 0V29.9A67.5 67.5 0 0 0 141 29.9V0" />
+      <path d="M62.5 12V15.75A12.5 12.5 0 0 0 87.5 15.75V12" />
+      <path d="M66 12H84" />
+      <circle cx="75" cy="15.75" r="2.25" />
+      <path d="M57 140A18 18 0 0 1 93 140" />
+    </g>
+  </symbol>
+</svg>

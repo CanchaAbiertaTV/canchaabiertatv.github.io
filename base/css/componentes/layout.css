@@ -1,0 +1,90 @@
+/* Layout: página, pilas, rejillas por CONTENEDOR (nunca por viewport) y bloque con
+   el titular FUERA de la tarjeta (regla «desencapsulado»). */
+
+.page {
+  width: min(var(--w-page), 100% - 2 * var(--sp-16px));
+  margin-inline: auto;
+  padding-block: var(--sp-24px) var(--sp-48px);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--sp-16px));
+}
+
+.stack--sm {
+  --stack-gap: var(--sp-8px);
+}
+
+.stack--lg {
+  --stack-gap: var(--sp-32px);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--sp-8px));
+}
+
+/* Rejilla que se adapta al ancho de SU contenedor: 1 → 2 → 3 → 4 columnas. */
+.grid-host {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap, var(--sp-16px));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 36rem) {
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 56rem) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Bloque: titular + acciones encima, contenido (tarjeta, tabla...) debajo. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12px);
+  min-width: 0;
+}
+
+.block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--sp-8px) var(--sp-16px);
+}
+
+.block__title {
+  font-size: var(--t-h3);
+}
+
+.block__sub {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--border-subtle);
+}

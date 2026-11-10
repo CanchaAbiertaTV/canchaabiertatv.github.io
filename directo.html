@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancha Abierta TV – Directo</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- Tokens y marca de base-diseno (copia por tag en base/): las fuentes de la marca van locales. -->
+<link rel="stylesheet" href="base/css/tokens.css">
+<link rel="stylesheet" href="base/css/marcas/tokens-cancha-abierta.css">
+<link rel="stylesheet" href="css/tokens-cancha.css">
+<link rel="stylesheet" href="css/directo.css">
+</head>
+<body>
+<div class="stage" aria-live="polite">
+  <div class="layer screen is-off" id="screen"></div>
+  <!-- Últimas acciones de cada equipo (hasta 2, la nueva encima), sobre SU mitad del marcador. -->
+  <div class="tks">
+    <div class="tk-stack" id="tkL"></div>
+    <div class="tk-stack" id="tkR"></div>
+  </div>
+  <div class="layer sb is-off" id="sb"></div>
+  <!-- Quinteto en miniatura al empezar el cuarto: una tarjeta en cada esquina de arriba. -->
+  <div class="layer minis is-off" id="mini"></div>
+  <div class="layer wait is-off" id="wait"></div>
+  <!-- Mosca: la misma de la app, para quien emite con PRISM u OBS (en la app la pone la cámara). -->
+  <img class="mosca" id="mosca" src="img/mosca.png" alt="" hidden>
+  <!-- Guías de colocación: las esquinas del widget, para encajarlo en los bordes del vídeo. SIN
+       texto: PRISM emite el widget tal cual y el aviso salía en el directo encima de las plantillas
+       (Luismi, 12-12). -->
+  <div class="layer guias is-off" id="guias" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+  </div>
+</div>
+<p id="msg" class="aviso-sim" hidden></p>
+
+<div class="sim-bar" id="simBar" hidden>
+  <button id="simPlay" type="button"></button>
+  <button type="button" data-speed="1" aria-pressed="true">×1</button>
+  <button type="button" data-speed="2" aria-pressed="false">×2</button>
+  <button type="button" data-speed="5" aria-pressed="false">×5</button>
+  <input type="range" id="simRange" step="1" aria-label="Momento del partido">
+  <output id="simClock"></output>
+  <button type="button" data-jump="inicio">Previa</button>
+  <button type="button" data-jump="salto">Inicio</button>
+  <button type="button" data-jump="tm">TM</button>
+  <button type="button" data-jump="descanso">Descanso</button>
+  <button type="button" data-jump="tercero">Q3</button>
+  <button type="button" data-jump="final">Final</button>
+</div>
+<script type="module" src="js/directo.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+/* Formularios avanzados: rejilla, campo con prefijo/unidad, número con +/−, deslizador,
+   paleta de colores, zona de soltar ficheros y chips de filtro. */
+
+/* Rejilla de formulario: 1 columna; 2 cuando el contenedor da para ello. .form-grid__full ocupa todo. */
+.form-grid {
+  display: grid;
+  gap: var(--sp-16px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 36rem) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid__full {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-8px);
+  padding-top: var(--sp-8px);
+}
+
+/* Etiqueta a la izquierda y control a la derecha (paneles de propiedades). */
+.field--row {
+  display: grid;
+  /* El control no pasa del 60 % de la fila: en un panel estrecho la etiqueta no queda aplastada. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--w-field), 60%));
+  align-items: center;
+  gap: var(--sp-12px);
+}
+
+/* ── Campo con prefijo o unidad ───────────────────────────────────── */
+.input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.input-group > .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-group > :not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.input-group > :not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.input-group > * + * {
+  margin-left: -1px;
+}
+
+.input-group > .input:focus-visible {
+  z-index: var(--z-raise);
+}
+
+.input-addon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--sp-12px);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  white-space: nowrap;
+}
+
+/* Número con botones −/+ (los botones son .btn--icon dentro del grupo). */
+.stepper > .input {
+  max-width: var(--sp-80px);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.stepper > .input::-webkit-inner-spin-button,
+.stepper > .input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* Buscador con botón de borrar dentro. */
+.input-icon > .btn {
+  position: absolute;
+  top: 50%;
+  right: var(--sp-4px);
+  translate: 0 -50%;
+}
+
+.input-icon:has(> .btn) > .input {
+  padding-right: var(--sp-40px);
+}
+
+/* ── Deslizador ───────────────────────────────────────────────────── */
+.range {
+  --_pct: 50%;
+
+  width: 100%;
+  height: var(--control-h-sm);
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: var(--sp-4px);
+  border-radius: var(--r-pill);
+  background: linear-gradient(to right, var(--accent-solid) var(--_pct), var(--surface-pressed) var(--_pct));
+}
+
+.range::-moz-range-track {
+  height: var(--sp-4px);
+  border-radius: var(--r-pill);
+  background: var(--surface-pressed);
+}
+
+.range::-moz-range-progress {
+  height: var(--sp-4px);
+  border-radius: var(--r-pill);
+  background: var(--accent-solid);
+}
+
+.range::-webkit-slider-thumb {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  margin-top: calc((var(--sp-4px) - var(--icon-size-md)) / 2);
+  border: 2px solid var(--accent-solid);
+  border-radius: var(--r-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  border: 2px solid var(--accent-solid);
+  border-radius: var(--r-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.range:focus-visible {
+  outline: none;
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.range:focus-visible::-moz-range-thumb {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Paleta de colores: radios nativos con fondo --user ────────────── */
+.swatch-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6px);
+}
+
+.swatch-picker input {
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--user, var(--neutral-solid));
+  appearance: none;
+  cursor: pointer;
+}
+
+.swatch-picker input:checked {
+  outline: var(--focus-ring-width) solid var(--text);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.swatch-picker input[type="color"] {
+  padding: 0;
+  background: conic-gradient(var(--red-solid), var(--amber-solid), var(--green-solid), var(--cyan-solid), var(--blue-solid), var(--purple-solid), var(--red-solid));
+}
+
+.swatch-picker input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.swatch-picker input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  opacity: 0;
+}
+
+.swatch-picker input[type="color"]::-moz-color-swatch {
+  border: 0;
+  opacity: 0;
+}
+
+/* ── Zona de soltar ficheros: <label class="dropzone"><input type="file" hidden>... ── */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-8px);
+  padding: var(--sp-32px) var(--sp-16px);
+  border: 2px dashed var(--border-control);
+  border-radius: var(--r-lg);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.dropzone > .icon {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  color: var(--icon-muted);
+}
+
+.dropzone strong {
+  color: var(--text);
+}
+
+.dropzone:hover,
+.dropzone.is-over {
+  border-color: var(--border-focus);
+  background: var(--accent-soft);
+}
+
+.dropzone:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Chips de filtro: <button class="chip" aria-pressed="false">Texto</button> ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  min-height: var(--control-h-sm);
+  padding: 0 var(--sp-12px);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-pill);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.chip:hover {
+  background: var(--surface-hover);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+}
+
+/* Chip con color elegido por el usuario (categoría, equipo): colorUsuario(el, hex) o data-color
+   ponen --user y --user-on (texto legible). Borde del color; pulsado, relleno del color. */
+.chip[data-color] {
+  border-color: var(--user, var(--border-control));
+}
+
+.chip[data-color][aria-pressed="true"] {
+  border-color: var(--user, var(--accent-solid));
+  background: var(--user, var(--accent-solid));
+  color: var(--user-on, var(--accent-on-solid));
+}
+
+/* Chip con acento suave (distingue una etiqueta «de contexto» de las demás). Pulsado, el relleno de siempre. */
+.chip--accent {
+  border-color: var(--accent-solid);
+  background: var(--accent-soft);
+  color: var(--accent-soft-fg);
+}
+
+.chip--accent:hover {
+  background: var(--accent-soft);
+}
+
+.chip--accent[aria-pressed="true"] {
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+}
+
+.chip > .icon {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
+/* Chip con botón de quitar dentro. */
+.chip__remove {
+  display: inline-grid;
+  place-items: center;
+  margin-right: calc(-1 * var(--sp-6px));
+  padding: var(--sp-2px);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip__remove:hover {
+  background: var(--surface-pressed);
+}

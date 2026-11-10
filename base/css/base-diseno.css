@@ -1,0 +1,25 @@
+/* Punto de entrada: un proyecto enlaza SOLO este fichero (o copia los que necesite). */
+@import url("fuentes.css");
+@import url("tokens.css");
+@import url("base.css");
+@import url("componentes/layout.css");
+@import url("componentes/boton.css");
+@import url("componentes/campos.css");
+@import url("componentes/seleccion.css");
+@import url("componentes/insignias.css");
+@import url("componentes/aviso.css");
+@import url("componentes/tarjeta.css");
+@import url("componentes/pestanas.css");
+@import url("componentes/tabla.css");
+@import url("componentes/estado.css");
+@import url("componentes/capas.css");
+@import url("componentes/identidad.css");
+@import url("componentes/navegacion.css");
+@import url("componentes/acciones.css");
+@import url("componentes/menus.css");
+@import url("componentes/formularios.css");
+@import url("componentes/datos.css");
+@import url("componentes/estructura.css");
+@import url("componentes/baloncesto.css");
+@import url("componentes/pase-lista.css");
+@import url("componentes/zona-toque.css");

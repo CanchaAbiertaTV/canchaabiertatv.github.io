@@ -1,0 +1,172 @@
+/* Acciones compuestas: grupo de botones unidos, botón conmutable (aria-pressed), barra de
+   herramientas y barra de «cambios sin guardar». */
+
+/* Botón conmutable: <button class="btn" aria-pressed="true|false">. */
+.btn[aria-pressed="true"] {
+  --_bg: var(--accent-soft);
+  --_bg-hover: var(--accent-soft-hover);
+  --_bg-active: var(--accent-5);
+  --_fg: var(--accent-soft-fg);
+  --_border: var(--border-accent);
+}
+
+/* El segmentado también admite botones (además de radios): <div class="segmented"><button aria-pressed>.
+   Y enlaces, para navegar entre secciones sin JS: <nav class="segmented"><a href aria-current="page">. */
+.segmented > button,
+.segmented > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  min-height: calc(var(--control-h) - 2 * var(--sp-2px));
+  padding: 0 var(--sp-12px);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--control-font);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--control-tracking);
+  text-transform: var(--control-case);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.segmented > button:hover:not(:disabled),
+.segmented > a:hover {
+  color: var(--text);
+}
+
+.segmented > button:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.segmented > button[aria-pressed="true"],
+.segmented > a[aria-current] {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Variante fuerte: el seleccionado lleva el acento (cambio de modo de trabajo: Etiquetar / Revisar). */
+.segmented--accent > button[aria-pressed="true"],
+.segmented--accent > a[aria-current],
+.segmented--accent label:has(input:checked) {
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+}
+
+.segmented--sm > button,
+.segmented--sm > a,
+.segmented--sm label {
+  min-height: calc(var(--control-h-sm) - 2 * var(--sp-2px));
+  padding: 0 var(--sp-8px);
+  font-size: var(--t-xs);
+}
+
+/* ── Grupo de botones unidos ──────────────────────────────────────── */
+.btn-group {
+  display: inline-flex;
+  isolation: isolate;
+}
+
+.btn-group > .btn {
+  border-radius: 0;
+}
+
+.btn-group > .btn + .btn {
+  margin-left: -1px;
+}
+
+.btn-group > .btn:first-child {
+  border-start-start-radius: var(--r-md);
+  border-end-start-radius: var(--r-md);
+}
+
+.btn-group > .btn:last-child {
+  border-start-end-radius: var(--r-md);
+  border-end-end-radius: var(--r-md);
+}
+
+.btn-group > .btn:hover,
+.btn-group > .btn:focus-visible,
+.btn-group > .btn[aria-pressed="true"] {
+  z-index: var(--z-raise);
+}
+
+/* ── Barra de herramientas ────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-width: 0;
+}
+
+.toolbar__sep {
+  width: 1px;
+  height: var(--icon-size-md);
+  background: var(--border);
+}
+
+.toolbar__spacer {
+  flex: 1;
+}
+
+.toolbar__label {
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  white-space: nowrap;
+}
+
+/* ── Barra de cambios sin guardar ─────────────────────────────────── */
+.savebar {
+  position: sticky;
+  bottom: var(--sp-16px);
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8px) var(--sp-16px);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--sp-8px) var(--sp-8px) var(--sp-8px) var(--sp-16px);
+  border-radius: var(--r-lg);
+  background: var(--surface-invert);
+  color: var(--text-invert);
+  font-size: var(--t-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.savebar__msg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8px);
+}
+
+.savebar__msg::before {
+  content: "";
+  width: var(--sp-8px);
+  height: var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--warning-solid);
+}
+
+/* Guardado: el punto pasa a verde (la barra puede quedarse un momento diciendo «Guardado»). */
+.savebar--saved .savebar__msg::before {
+  background: var(--success-solid);
+}
+
+.savebar .btn:not(.btn--primary) {
+  --_fg: var(--text-invert);
+  --_border: transparent;
+  --_bg-hover: transparent;
+  --_bg-active: transparent;
+  text-decoration: underline;
+}

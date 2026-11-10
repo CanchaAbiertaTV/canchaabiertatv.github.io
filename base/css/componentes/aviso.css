@@ -1,0 +1,102 @@
+/* Aviso (alert): mensaje en línea con icono, título opcional y acciones.
+   role="status" para info/éxito; role="alert" solo para errores que interrumpen. */
+
+.alert {
+  --_bg: var(--surface-subtle);
+  --_fg: var(--text);
+  --_border: var(--border);
+  --_icon: var(--icon);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-4px) var(--sp-12px);
+  padding: var(--sp-12px) var(--sp-16px);
+  border: 1px solid var(--_border);
+  border-radius: var(--r-lg);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--t-sm);
+}
+
+/* Sin icono el texto ocupa toda la fila: no hace falta modificador, basta con no poner el <svg class="icon">. */
+/* Sin icono, un bloque: en grid cada trozo de texto y cada enlace en línea eran una fila aparte. */
+.alert:not(.alert--inline, :has(> .icon)) {
+  display: block;
+}
+
+/* El mismo aire entre título, texto y acciones que el gap del grid. */
+.alert:not(.alert--inline, :has(> .icon)) > * + *:not(.alert__actions) {
+  margin-top: var(--sp-4px);
+}
+
+.alert > .icon {
+  grid-row: span 3;
+  margin-top: var(--sp-2px);
+  color: var(--_icon);
+}
+
+.alert__title {
+  font-weight: var(--fw-semibold);
+}
+
+.alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8px);
+  margin-top: var(--sp-8px);
+}
+
+/* Texto con un botón al lado, en una sola fila (si no cabe, el botón baja). Sin icono ni título. */
+.alert--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8px) var(--sp-12px);
+  padding: var(--sp-8px) var(--sp-12px);
+}
+
+.alert--inline > :is(p, span) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.alert--inline > .btn {
+  flex: none;
+}
+
+.alert--info {
+  --_bg: var(--info-soft);
+  --_fg: var(--info-fg);
+  --_border: var(--info-border);
+  --_icon: var(--info-fg);
+}
+
+.alert--success {
+  --_bg: var(--success-soft);
+  --_fg: var(--success-fg);
+  --_border: var(--success-border);
+  --_icon: var(--success-fg);
+}
+
+.alert--warning {
+  --_bg: var(--warning-soft);
+  --_fg: var(--warning-fg);
+  --_border: var(--warning-border);
+  --_icon: var(--warning-fg);
+}
+
+.alert--danger {
+  --_bg: var(--danger-soft);
+  --_fg: var(--danger-fg);
+  --_border: var(--danger-border);
+  --_icon: var(--danger-fg);
+}
+
+/* Conflicto: dos fuentes que se disputan un dato (la FAB y lo editado a mano). Morado, sin ser un error. */
+.alert--conflict {
+  --_bg: var(--conflict-soft);
+  --_fg: var(--conflict-fg);
+  --_border: var(--conflict-border);
+  --_icon: var(--conflict-fg);
+}

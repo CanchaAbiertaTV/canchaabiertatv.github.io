@@ -1,0 +1,341 @@
+/* Navegación: barra superior (appbar), menú lateral (sidenav), barra inferior de app móvil
+   (bottomnav), cabecera de página, migas y paginación. El enlace activo lleva aria-current="page". */
+
+/* ── Barra superior ───────────────────────────────────────────────── */
+.appbar {
+  container: appbar / inline-size;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.appbar__in {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px) var(--sp-16px);
+  min-height: var(--h-appbar);
+  padding: 0 var(--sp-16px);
+}
+
+.appbar__brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-10px);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--t-body-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+  text-decoration: none;
+}
+
+.appbar__mark {
+  width: var(--sp-10px);
+  height: var(--sp-10px);
+  border-radius: var(--r-pill);
+  background: var(--accent-solid);
+}
+
+/* Los enlaces se desplazan en horizontal si no caben: nunca empujan las acciones fuera. */
+.appbar__nav {
+  display: flex;
+  flex: 1;
+  gap: var(--sp-2px);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.appbar__link,
+.sidenav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.appbar__link {
+  min-height: var(--control-h-sm);
+  padding: 0 var(--sp-10px);
+}
+
+.appbar__link:hover,
+.sidenav__link:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.appbar__link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-soft-fg);
+}
+
+/* Barra con el color de la marca (css/marcas/tokens-<marca>.css): fondo --brand-primary y texto
+   --brand-on-primary, pareja medida en la auditoría de contraste. El enlace actual se subraya con
+   --brand-secondary en vez de pintarse con el acento. */
+.appbar--marca {
+  border-bottom-color: var(--brand-primary);
+  background: var(--brand-primary);
+}
+
+.appbar--marca .appbar__brand,
+.appbar--marca .appbar__link,
+.appbar--marca .appbar__link:hover,
+.appbar--marca .appbar__link[aria-current="page"] {
+  background: none;
+  color: var(--brand-on-primary);
+}
+
+.appbar--marca .appbar__link:hover {
+  text-decoration: underline;
+}
+
+.appbar--marca .appbar__link[aria-current="page"] {
+  text-decoration: underline var(--sp-2px) var(--brand-secondary);
+  text-underline-offset: var(--sp-6px);
+}
+
+.appbar--marca .appbar__mark {
+  background: var(--brand-secondary);
+}
+
+.appbar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-8px);
+  margin-left: auto;
+}
+
+/* Estrecha: la marca se queda en el punto y la barra de enlaces pasa a su propia fila. */
+/* max-ok: la barra se apila solo cuando el contenedor `appbar` es estrecho; es una excepción al estilo ancho de la regla base, y invertirla cambiaría el orden de la cascada */
+@container appbar (max-width: 48rem) {
+  .appbar__in {
+    flex-wrap: wrap;
+    padding-block: var(--sp-8px);
+  }
+
+  .appbar__nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* ── Menú lateral ─────────────────────────────────────────────────── */
+.sidenav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16px);
+  width: var(--w-sidenav);
+  padding: var(--sp-12px);
+}
+
+.sidenav__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2px);
+}
+
+.sidenav__title {
+  padding: 0 var(--sp-10px) var(--sp-4px);
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.sidenav__link {
+  min-height: var(--control-h);
+  padding: 0 var(--sp-10px);
+  color: var(--text);
+}
+
+.sidenav__link > .icon {
+  color: var(--icon);
+}
+
+.sidenav__link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-soft-fg);
+  font-weight: var(--fw-semibold);
+}
+
+.sidenav__link[aria-current="page"] > .icon {
+  color: var(--accent-soft-fg);
+}
+
+.sidenav__count {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Punto de color delante (categorías definidas por el usuario: ver .tag y colorUsuario()). */
+.sidenav__dot {
+  width: var(--sp-10px);
+  height: var(--sp-10px);
+  flex: none;
+  border-radius: var(--r-xs);
+  background: var(--user, var(--neutral-solid));
+}
+
+/* ── Barra inferior (app móvil) ───────────────────────────────────── */
+.bottomnav {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  min-height: var(--h-bottomnav);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  border-top: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.bottomnav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4px);
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.bottomnav__link > .icon {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.bottomnav__link[aria-current="page"] {
+  color: var(--text-accent);
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Cabecera de página: volver + título + meta + acciones ────────── */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8px) var(--sp-16px);
+}
+
+.page-head__title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-12px);
+  min-width: 0;
+}
+
+.page-head__title h1 {
+  font-size: var(--t-h2);
+}
+
+.page-head__meta {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8px);
+}
+
+/* ── Migas ────────────────────────────────────────────────────────── */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-6px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-sm);
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  color: var(--text-muted);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  color: var(--text-disabled);
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--text);
+  font-weight: var(--fw-medium);
+}
+
+/* ── Paginación ───────────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4px);
+}
+
+.pagination a,
+.pagination button,
+.pagination span {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  padding: 0 var(--sp-8px);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pagination a:hover,
+.pagination button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.pagination [aria-current="page"] {
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+  font-weight: var(--fw-semibold);
+}
+
+.pagination span {
+  cursor: default;
+}

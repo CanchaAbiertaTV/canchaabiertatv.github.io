@@ -1,0 +1,107 @@
+/* Avatar (foto o iniciales) y cifra destacada (stat). */
+
+.avatar {
+  --avatar: var(--control-h);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--avatar);
+  height: var(--avatar);
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--_bg, var(--accent-soft));
+  color: var(--_fg, var(--accent-soft-fg));
+  font-size: calc(var(--avatar) * 0.38);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-none);
+  text-transform: uppercase;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar--sm {
+  --avatar: var(--control-h-sm);
+}
+
+.avatar--md {
+  --avatar: var(--sp-48px);
+}
+
+.avatar--lg {
+  --avatar: var(--sp-56px);
+}
+
+.avatar--square {
+  border-radius: var(--r-md);
+}
+
+.avatar-group {
+  display: flex;
+}
+
+.avatar-group > .avatar {
+  outline: var(--sp-2px) solid var(--surface-raised);
+}
+
+.avatar-group > .avatar + .avatar {
+  margin-left: calc(var(--avatar) * -0.3);
+}
+
+/* Cifra: etiqueta, valor grande y variación. */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4px);
+  min-width: 0;
+}
+
+.stat__label {
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-medium);
+}
+
+.stat__value {
+  font-size: var(--t-num);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--tr-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.stat__delta--up {
+  color: var(--success-fg);
+}
+
+.stat__delta--down {
+  color: var(--danger-fg);
+}
+
+/* Barra de proporción (porcentajes, progreso). */
+.meter {
+  height: var(--sp-6px);
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-subtle);
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  width: var(--value, 0%);
+  border-radius: inherit;
+  background: var(--_solid, var(--accent-solid));
+}

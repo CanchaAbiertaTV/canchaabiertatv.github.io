@@ -1,0 +1,55 @@
+/* Zona de toque de 44 px (WCAG 2.5.8, N27) sin cambiar el aspecto compacto: un pseudo-elemento invisible,
+   centrado, que mide como mínimo --objetivo-tactil por lado y recoge el toque. El elemento solo necesita
+   estar posicionado (`:where` no pesa: si el componente ya es absoluto, sticky o fijo, se queda como está).
+   Los controles con pseudo propio usan el otro pseudo: `.btn` y compañía, `::before`; las casillas
+   (`.check`, `.switch`, la paleta de colores) y el `summary`, `::after`. Una caja con `overflow` recorta la zona en su borde (kit 1.17 lo mide):
+   `.segmented` no recorta (máscara y salto de línea en vez de scroll) y `.pane` usa `overflow: clip` con 1 px de margen. */
+:where(
+  .btn,
+  .chip,
+  .chip__remove,
+  .segmented > button,
+  .segmented > a,
+  .appbar__brand,
+  .appbar__link,
+  .sidenav__link,
+  .pagination a,
+  .pagination button,
+  .badge--caja,
+  .breadcrumb a,
+  .cluster > a:not([class]),
+  .check input,
+  .swatch-picker input[type="radio"],
+  .switch input,
+  input.switch,
+  .disclosure > summary
+) {
+  position: relative;
+}
+
+.btn::before,
+.chip::before,
+.chip__remove::before,
+.segmented > button::before,
+.segmented > a::before,
+.appbar__brand::before,
+.appbar__link::before,
+.sidenav__link::before,
+.pagination a::before,
+.pagination button::before,
+.badge--caja::before,
+.breadcrumb a::before,
+.cluster > a:not([class])::before,
+.check input::after,
+.swatch-picker input[type="radio"]::after,
+.switch input::after,
+input.switch::after,
+.disclosure > summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max(100%, var(--objetivo-tactil));
+  height: max(100%, var(--objetivo-tactil));
+}

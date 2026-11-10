@@ -1,0 +1,936 @@
+/* Piezas de dominio comunes a nuestros proyectos de baloncesto: escudo, fila de partido,
+   marcador, ficha de jugadora, indicador «en directo», faltas, parciales por cuarto, quinteto y
+   pista de tiros, y la carta de jugadora coleccionable. Las piezas nuevas (desde la 1.0) llevan BEM en español (N23). */
+
+/* ── Escudo: imagen o, si no hay, iniciales sobre el color del equipo (--user) ── */
+.crest {
+  --crest: var(--control-h);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--crest);
+  height: var(--crest);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--user, var(--surface-subtle));
+  color: var(--user-on, var(--text-muted));
+  font-size: calc(var(--crest) * 0.34);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+}
+
+/* Escudo pulsable (cambiar o subir el escudo): sin aspecto de botón. */
+button.crest {
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface-raised);
+}
+
+.crest--sm {
+  --crest: var(--control-h-sm);
+}
+
+.crest--lg {
+  --crest: var(--sp-56px);
+}
+
+/* Escudo diminuto (renglón de clasificación) y escudo medio (ficha de partido, tarjeta de equipo). */
+.crest--xs {
+  --crest: var(--sp-20px);
+}
+
+.crest--md {
+  --crest: calc(var(--sp-32px) + var(--sp-4px));
+}
+
+/* Sin imagen: sus iniciales en un cuadro neutro con borde y fuente de marca (como un rótulo de la pista). */
+.crest--iniciales {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--t-xs);
+  line-height: var(--lh-none);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.crest--xs.crest--iniciales {
+  font-size: var(--t-label);
+  letter-spacing: var(--tr-normal);
+}
+
+/* Escudo + nombre en una celda o renglón (clasificación, partidos de una ficha). */
+.con-escudo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  min-width: 0;
+}
+
+/* ── Ficha de partido: escudo del rival, rival, en casa o fuera y fecha. Todo el bloque es un enlace. ── */
+.ficha-partido {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "rotulo rotulo"
+    "escudo rival"
+    "escudo cuando";
+  align-items: center;
+  gap: var(--sp-2px) var(--sp-12px);
+  padding-top: var(--sp-8px);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text);
+}
+
+.ficha-partido > .crest {
+  grid-area: escudo;
+}
+
+.ficha-partido__rotulo {
+  grid-area: rotulo;
+  margin-bottom: var(--sp-4px);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.ficha-partido__rival {
+  grid-area: rival;
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+
+.ficha-partido__cuando {
+  grid-area: cuando;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  line-height: var(--lh-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+/* En casa o fuera: lo que decide el sitio va con más peso que la fecha. */
+.ficha-partido__lado {
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+}
+
+a.ficha-partido {
+  text-decoration: none;
+}
+
+a.ficha-partido:hover,
+a.ficha-partido:focus-visible {
+  color: var(--text);
+}
+
+a.ficha-partido:hover .ficha-partido__rival,
+a.ficha-partido:focus-visible .ficha-partido__rival {
+  color: var(--text-accent);
+  text-decoration: underline;
+}
+
+/* ── En directo ───────────────────────────────────────────────────── */
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  color: var(--danger-fg);
+  font-size: var(--t-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.live::before {
+  content: "";
+  width: var(--sp-8px);
+  height: var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--danger-solid);
+  animation: latido var(--dur-shimmer) var(--ease) infinite;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Fila de partido ──────────────────────────────────────────────────
+   [hora/fecha] [local] [marcador] [visitante] [estado]. En estrecho: equipos apilados. */
+.match {
+  container: match / inline-size;
+}
+
+.match__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "when  status"
+    "home  hs"
+    "away  as";
+  align-items: center;
+  gap: var(--sp-6px) var(--sp-12px);
+  padding: var(--sp-12px) var(--sp-16px);
+}
+
+.match__when {
+  grid-area: when;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.match__status {
+  grid-area: status;
+  justify-self: end;
+}
+
+.match__team {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10px);
+  min-width: 0;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+}
+
+.match__team span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match__team--home {
+  grid-area: home;
+}
+
+.match__team--away {
+  grid-area: away;
+}
+
+.match__score {
+  font-size: var(--t-h3);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.match__score--home {
+  grid-area: hs;
+}
+
+.match__score--away {
+  grid-area: as;
+}
+
+/* Ganador en negrita, perdedor apagado. */
+.match .is-loser {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+@container match (min-width: 40rem) {
+  .match__in {
+    grid-template-columns: var(--w-match-side) minmax(0, 1fr) auto auto auto minmax(0, 1fr) var(--w-match-side);
+    grid-template-areas: "when home hs sep as away status";
+  }
+
+  .match__team--away {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .match__in::after {
+    content: "–";
+    grid-area: sep;
+    color: var(--text-muted);
+  }
+
+  /* Sin jugar (marcadores vacíos): sin guion separador. */
+  .match__in:has(.match__score:empty)::after {
+    content: "";
+  }
+
+  .match__status,
+  .match__when {
+    white-space: nowrap;
+  }
+}
+
+/* ── Marcador ─────────────────────────────────────────────────────── */
+/* Columnas con mínimo de CONTENIDO: dentro de una caja que se ajusta a lo que lleva (marcador
+   superpuesto al vídeo), minmax(0, …) las encogía hasta pisarse. */
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+  align-items: center;
+  gap: var(--sp-16px);
+}
+
+/* Escudo arriba y nombre debajo: así el mínimo de cada lado es la palabra más larga y el
+   marcador cabe a 390 px incluso dentro de una tarjeta. */
+.scoreboard__team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6px);
+  min-width: 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.scoreboard__score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-12px);
+  font-size: var(--t-num-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard__score small {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: var(--t-body);
+}
+
+.scoreboard__clock {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+}
+
+/* ── Ficha de jugadora: foto arriba, «#dorsal APELLIDO» debajo ──────
+   Sin foto: iniciales sobre el color del equipo (--user). */
+.player {
+  display: flex;
+  flex-direction: column;
+  width: var(--w-player);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  text-align: center;
+}
+
+button.player {
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color var(--dur) var(--ease),
+    translate var(--dur) var(--ease);
+}
+
+button.player:hover {
+  border-color: var(--border-control);
+  translate: 0 calc(-1 * var(--sp-2px));
+}
+
+.player[aria-pressed="true"] {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 1px var(--accent-solid);
+}
+
+.player__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--user, var(--surface-subtle));
+  color: var(--user-on, var(--text-muted));
+  font-size: var(--t-h2);
+  font-weight: var(--fw-bold);
+}
+
+.player__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.player__name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--sp-4px);
+  padding: var(--sp-4px) var(--sp-6px);
+  overflow: hidden;
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.player__number {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.player--off {
+  opacity: 0.5;
+}
+
+/* Rejilla de fichas que se adapta al ancho. */
+.players {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--w-player), 1fr));
+  gap: var(--sp-8px);
+}
+
+.players > .player {
+  width: auto;
+}
+
+/* Dorsal suelto (tablas, listas). */
+.dorsal {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0 var(--sp-4px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-subtle);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dorsal pintado: el número grande dentro de su cuadro, con la línea gruesa (listas de plantilla y de asistencia). */
+.dorsal--grande {
+  min-width: var(--sp-40px);
+  height: var(--sp-40px);
+  border: 2px solid var(--border-control);
+  background: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  line-height: var(--lh-none);
+}
+
+/* Dorsal compacto: en la línea de un nombre dentro de una tabla. */
+.dorsal--compacto {
+  min-width: var(--sp-32px);
+  height: var(--sp-24px);
+  border-width: 1px;
+  background: none;
+  font-size: var(--t-body);
+}
+
+/* Sin dorsal asignado: cuadro discontinuo y apagado. */
+.dorsal--vacio {
+  border-style: dashed;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Quien no vino: el dorsal se pinta como un error. */
+.dorsal--ausente {
+  border-color: var(--danger-fg);
+  color: var(--danger-fg);
+}
+
+/* ── Faltas de equipo: cinco puntos; con bonus, el quinto en rojo ──────
+   <span class="faltas faltas--bonus" role="img" aria-label="4 faltas, bonus">
+     <i class="faltas__punto es-activa"></i>… (cinco) </span> */
+.faltas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+}
+
+.faltas__punto {
+  width: var(--sp-8px);
+  height: var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--border);
+}
+
+.faltas__punto.es-activa {
+  background: var(--warning-solid);
+}
+
+.faltas--bonus .faltas__punto:last-child {
+  background: var(--danger-solid);
+}
+
+/* ── Parciales por cuarto: tabla compacta, el cuarto en juego resaltado ──
+   <table class="cuartos"><thead><tr><th scope="col">Equipo</th><th scope="col">1</th>…
+   La celda del cuarto en juego lleva .es-actual (en la cabecera y en las dos filas). */
+.cuartos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.cuartos th,
+.cuartos td {
+  padding: var(--sp-4px) var(--sp-6px);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.cuartos thead th {
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.cuartos tbody th {
+  max-width: 0;
+  overflow: hidden;
+  font-weight: var(--fw-semibold);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* El primer hueco se queda con lo que sobre; los cuartos, lo justo. */
+.cuartos th:first-child {
+  width: 100%;
+  text-align: left;
+}
+
+.cuartos .es-actual {
+  background: var(--accent-soft);
+  color: var(--accent-soft-fg);
+}
+
+.cuartos__total {
+  font-weight: var(--fw-bold);
+}
+
+/* ── Quinteto en pista: dorsal y apellido; en columna en el móvil y en fila desde 30 rem ──
+   <div class="quinteto"><ul class="quinteto__lista"><li class="quinteto__jugadora">
+   <span class="dorsal">7</span><span class="quinteto__nombre">PRIETO</span></li>…</ul></div>
+   (el bloque es el contenedor: la rejilla cambia con SU ancho, no con el de la pantalla) */
+.quinteto {
+  container-type: inline-size;
+}
+
+.quinteto__lista {
+  display: grid;
+  gap: var(--sp-4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quinteto__jugadora {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-width: 0;
+}
+
+.quinteto__nombre {
+  overflow: hidden;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@container (min-width: 30rem) {
+  .quinteto__lista {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .quinteto__jugadora {
+    flex-direction: column;
+    gap: var(--sp-4px);
+    text-align: center;
+  }
+
+  .quinteto__nombre {
+    max-width: 100%;
+  }
+}
+
+/* ── Pista: media pista FIBA a escala (css/pista.svg, en decímetros: 150 × 140) ──
+   Los tiros se pintan en el MISMO sistema de coordenadas, como atributos del SVG (no style):
+   <svg class="pista-tiros" viewBox="0 0 150 140" role="img" aria-label="Mapa de tiro">
+     <use href="base/css/pista.svg#pista-media" />
+     <circle class="pista-tiros__tiro pista-tiros__tiro--dentro" cx="75" cy="40" r="2.5" /> </svg>
+   Las líneas heredan el trazo de .pista-tiros a través del <use>. */
+.pista-tiros {
+  display: block;
+  width: 100%;
+  aspect-ratio: 15 / 14;
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+  fill: none;
+  stroke: var(--border-control);
+}
+
+.pista-tiros__tiro {
+  stroke: var(--surface-raised);
+}
+
+.pista-tiros__tiro--dentro {
+  fill: var(--success-solid);
+}
+
+.pista-tiros__tiro--fuera {
+  fill: var(--danger-solid);
+}
+
+/* ── Carta de jugadora (1.1) ──────────────────────────────────────────
+   Para juegos y escaparates: la jugadora como carta, no como fila. El color del equipo llega
+   por categoría (data-cat="teal") o elegido por el usuario (data-color → --user); el nivel con
+   --oro / --plata / --bronce. Piezas: cabeza (cifra grande + etiqueta + insignia), monograma de
+   fondo (decorativo) o foto (carta__foto, 1.5), nombre y apellidos (carta__apellido por apellido: el segundo, solo si cabe), equipo con su escudo (carta__escudo, con iniciales o un <img>) y su nombre
+   (carta__club), datos (dl), etiquetas (una línea), pie (precio) y capa con la acción (carta__capa > carta__accion). `--revela` entra girando, en
+   cascada con --carta-orden; `--destacada` es la carta grande de la semana.
+   Alto fijo (1.2): nombre, apellidos, club y etiquetas ocupan UNA línea cada uno (lo que no cabe, con «…»; el texto
+   entero va en title). Sin etiquetas, su línea no ocupa sitio (1.5); en una rejilla todas las de una fila miden lo mismo.
+   La capa no se ve hasta pasar por encima, llegar con el teclado o tocar la carta (lleva tabindex="0"). */
+.carta {
+  --_color: var(--user, var(--cat-solid, var(--neutral-solid)));
+  --_nivel: var(--border-control);
+
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6px);
+  min-width: 0;
+  padding: var(--sp-12px);
+  overflow: hidden;
+  border: 2px solid var(--_nivel);
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--_color) 38%, var(--surface-raised)) 0%, var(--surface-raised) 58%);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+}
+.carta--oro {
+  --_nivel: var(--cat-amber-solid);
+}
+.carta--plata {
+  --_nivel: var(--neutral-solid);
+}
+.carta--bronce {
+  --_nivel: var(--cat-brown-solid);
+}
+.carta[aria-current="true"],
+.carta.es-elegida {
+  box-shadow: 0 0 0 2px var(--accent-solid), var(--shadow-lg);
+}
+.carta__cabeza {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-6px);
+}
+.carta__cifra {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+}
+.carta__etiqueta {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+.carta__insignia {
+  padding: var(--sp-1px) var(--sp-6px);
+  border: 1px solid var(--_nivel);
+  border-radius: var(--r-pill);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: var(--t-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+/* Texto de categoría sobre su fondo suave: pareja medida en tokens/contraste.json (≥ 4,5). Con el
+   texto sobre el sólido, el oro en claro quedaba en 4,27-4,39 sobre el degradado de la carta. */
+.carta--oro .carta__insignia {
+  background: var(--cat-amber-soft);
+  color: var(--cat-amber-fg);
+}
+.carta--bronce .carta__insignia {
+  background: var(--cat-brown-soft);
+  color: var(--cat-brown-fg);
+}
+.carta__monograma {
+  position: absolute;
+  inset: var(--sp-24px) 0 auto;
+  z-index: -1; /* valores-ok: capa local de la carta, debajo de su texto (isolation) */
+  color: var(--_color);
+  font-family: var(--font-display);
+  font-size: calc(var(--t-display) * 1.6);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: var(--tr-tight);
+  text-align: right;
+  white-space: nowrap;
+  padding-inline: var(--sp-12px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+/* Foto de la persona (en lugar del monograma): arriba a la derecha, fundida con la carta hacia abajo y hacia la
+   izquierda para que el texto que pasa por encima se lea. Va antes del texto y debajo (isolation de la carta). */
+.carta__foto {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: -1; /* valores-ok: capa local de la carta, debajo de su texto (isolation) */
+  width: 62%;
+  height: 64%;
+  object-fit: cover;
+  object-position: center top;
+  mask-image:
+    linear-gradient(to bottom, black 35%, transparent),
+    linear-gradient(to left, black 45%, transparent);
+  mask-composite: intersect;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.carta__nombre {
+  margin: var(--sp-8px) 0 0;
+  overflow: hidden;
+  font-size: var(--t-sm);
+  line-height: var(--lh-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Apellidos: los dos si caben en una línea; si no, el segundo baja a una segunda línea que no se ve
+   (alto de una línea) y queda el primero, recortado si hace falta. El lector de pantalla los lee los dos. */
+.carta__apellidos {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  height: 1lh;
+  overflow: hidden; /* recorte deliberado en vertical: un producto que mida con kit revisar-ui pone .carta__apellidos en «ignorar» */
+  font-family: var(--font-display);
+  font-size: var(--t-body-lg);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+}
+.carta__apellido {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.carta__equipo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  line-height: var(--lh-tight);
+}
+.carta__club {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.carta__escudo {
+  display: inline-grid;
+  overflow: hidden;
+  place-items: center;
+  flex: none;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border-radius: var(--r-md);
+  background: var(--_color);
+  color: var(--user-on, var(--cat-on-solid, var(--neutral-on-solid)));
+  font-size: var(--t-label);
+  font-weight: var(--fw-bold);
+}
+/* Escudo de verdad: la imagen entera, sin recortar, sobre fondo neutro. */
+.carta__escudo:has(img) {
+  background: var(--surface-subtle);
+}
+.carta__escudo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.carta__datos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-4px);
+  margin: 0;
+  padding-block: var(--sp-6px);
+  border-block: 1px solid var(--border);
+  text-align: center;
+}
+.carta__datos dt {
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  letter-spacing: var(--tr-caps);
+}
+.carta__datos dd {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.carta__etiquetas {
+  display: flex;
+  gap: var(--sp-4px);
+  min-height: var(--sp-20px);
+  overflow: hidden;
+}
+.carta__etiquetas > * {
+  flex: none;
+  white-space: nowrap;
+}
+/* Sin etiquetas no ocupa sitio: el pie queda pegado a los datos (en una fila, el pie de todas va abajo igual). */
+.carta__etiquetas:empty {
+  display: none;
+}
+.carta__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6px);
+  margin-top: auto;
+}
+/* Capa de la carta: cubre la carta entera, semitransparente, con la acción (Fichar, Vender, un motivo)
+   flotando en el centro. Escondida hasta que la carta se mira (ratón), se recorre (teclado) o se toca
+   (.es-elegida desde JS, solo con el dedo o el lápiz). Con el foco, solo el de TECLADO (:focus-visible):
+   el que deja un clic o un arrastre con ratón la dejaba fija al soltar (1.2.1). --fija se ve siempre (p. ej. «En tu equipo»: la carta
+   queda atenuada con su distintivo). No ocupa sitio: la carta no crece por ella.
+   visibility, no solo opacity: escondida no se puede pulsar ni alcanzar con el tabulador. */
+.carta__capa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--sp-8px);
+  padding: var(--sp-12px);
+  background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
+  backdrop-filter: blur(var(--sp-2px));
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    visibility var(--dur-fast);
+}
+.carta:hover .carta__capa,
+.carta:focus-visible .carta__capa,
+.carta:has(:focus-visible) .carta__capa,
+.carta.es-elegida .carta__capa,
+.carta__capa--fija {
+  visibility: visible;
+  opacity: 1;
+}
+.carta__capa > form {
+  display: contents;
+}
+/* El botón con el color del equipo (su pareja sólido/texto está medida a 4,5). */
+.carta__accion--equipo {
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+  background: var(--_color);
+  color: var(--user-on, var(--cat-on-solid, var(--neutral-on-solid)));
+}
+.carta__accion--equipo:hover {
+  background: color-mix(in srgb, var(--_color) 85%, var(--text));
+}
+.carta--destacada .carta__cifra {
+  font-size: var(--t-display);
+}
+@container (min-width: 30rem) {
+  .carta--destacada .carta__apellidos {
+    font-size: var(--t-h2);
+  }
+}
+.carta--revela {
+  animation: carta-revela var(--dur-slow) var(--ease) both;
+  animation-delay: calc(var(--carta-orden, 0) * var(--dur-slow));
+}
+@keyframes carta-revela {
+  from {
+    opacity: 0;
+    transform: rotateY(80deg) scale(0.9);
+  }
+}
+
+/* Cartas en rejilla, o en estante horizontal que se desliza (--fila). */
+.cartas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--w-carta), 1fr));
+  gap: var(--sp-12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Cada celda estira su carta: todas las de una fila miden lo mismo y el pie queda abajo. */
+.cartas > * {
+  display: grid;
+}
+/* Como mucho 5 por fila (una plantilla de 10 en 2 filas de 5); con menos ancho, las que quepan. */
+.cartas--cinco {
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--w-carta), calc((100% - 4 * var(--sp-12px)) / 5)), 1fr));
+}
+.cartas--fila {
+  grid-auto-columns: var(--w-carta);
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  padding-block: var(--sp-4px) var(--sp-12px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.cartas--fila > * {
+  scroll-snap-align: start;
+}
+/* Arrastrar con el ratón (initEstantes): sin imán mientras se arrastra; al soltar, va a la carta más cercana. */
+.cartas--fila.es-arrastrable {
+  cursor: grab;
+}
+.cartas--fila.es-arrastrando {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.cartas--fila img {
+  -webkit-user-drag: none;
+}
